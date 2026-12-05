@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300..900;1,300..900&amp;family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-error-container":"#93000a","surface-tint":"#4e5f79","on-primary-fixed":"#091c33","secondary":"#006a64","error":"#ba1a1a","background":"#f8f9ff","on-secondary-fixed-variant":"#00504b","surface-container-low":"#eff4ff","primary-container":"#14263d","on-secondary-fixed":"#00201e","surface-container-lowest":"#ffffff","on-secondary":"#ffffff","inverse-surface":"#213145","on-secondary-container":"#00716b","tertiary-container":"#451704","inverse-on-surface":"#eaf1ff","outline":"#74777e","outline-variant":"#c4c6cd","surface-bright":"#f8f9ff","surface-container-high":"#dce9ff","tertiary-fixed-dim":"#ffb59a","on-tertiary":"#ffffff","primary-fixed-dim":"#b6c8e5","primary-fixed":"#d4e3ff","secondary-container":"#94f3ea","surface-container-highest":"#d3e4fe","on-surface":"#0b1c30","on-primary-container":"#7c8da9","tertiary-fixed":"#ffdbce","surface-dim":"#cbdbf5","on-primary-fixed-variant":"#374860","on-tertiary-fixed-variant":"#6f3720","on-error":"#ffffff","secondary-fixed-dim":"#78d6ce","on-surface-variant":"#44474d","on-background":"#0b1c30","surface":"#f8f9ff","on-tertiary-container":"#c37b5f","surface-container":"#e5eeff","surface-variant":"#d3e4fe","on-tertiary-fixed":"#380d00","error-container":"#ffdad6","on-primary":"#ffffff","primary":"#001126","inverse-primary":"#b6c8e5","tertiary":"#250700","secondary-fixed":"#94f3ea"},borderRadius:{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},spacing:{"space-xs":"0.25rem","space-md":"1rem","space-xl":"2rem","gutter":"1.5rem","space-sm":"0.5rem","margin-compact":"1.25rem","gutter-dense":"0.75rem","space-lg":"1.5rem","margin":"2rem"},fontFamily:{"label-sm":["Inter"],"label-md":["Inter"],"body-lg":["Inter"],"data-mono":["Inter"],"kpi-metric":["Hanken Grotesk"],"headline-lg":["Hanken Grotesk"],"headline-xl":["Hanken Grotesk"],"headline-sm":["Hanken Grotesk"],"display-lg":["Hanken Grotesk"],"body-md":["Inter"],"headline-md":["Hanken Grotesk"],"body-sm":["Inter"]},fontSize:{"label-sm":["11px",{lineHeight:"14px",letterSpacing:"0.04em",fontWeight:"600"}],"label-md":["13px",{lineHeight:"16px",fontWeight:"500"}],"body-lg":["16px",{lineHeight:"24px",fontWeight:"400"}],"data-mono":["13px",{lineHeight:"18px",letterSpacing:"-0.01em",fontWeight:"500"}],"kpi-metric":["32px",{lineHeight:"36px",letterSpacing:"-0.02em",fontWeight:"700"}],"headline-lg":["22px",{lineHeight:"28px",letterSpacing:"-0.01em",fontWeight:"600"}],"headline-xl":["28px",{lineHeight:"36px",letterSpacing:"-0.015em",fontWeight:"700"}],"headline-sm":["15px",{lineHeight:"20px",fontWeight:"600"}],"display-lg":["36px",{lineHeight:"44px",letterSpacing:"-0.02em",fontWeight:"700"}],"body-md":["14px",{lineHeight:"20px",fontWeight:"400"}],"headline-md":["18px",{lineHeight:"24px",fontWeight:"600"}],"body-sm":["13px",{lineHeight:"18px",fontWeight:"400"}]}}}}</script></head><body class="bg-background font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-screen w-64 bg-primary-container text-surface-container-lowest z-50 flex flex-col justify-between select-none shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col"><div class="px-space-lg pt-space-lg pb-space-md flex flex-col gap-space-xs"><div class="flex items-center gap-space-sm"><img alt="UniCore Brand Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrA3atfyBJpK6TBwc3-vgJkeiJA-0LPSS8c1Klt9ejfT0Q7Ie42myjLr_-1tGOnvmm8TveNwwH9D_U-nL3nu9l-aSQPcIxxyvI9-bN8OR65uBqtsL6JSIEGBJB69oFAp2q5GoRoYVj9-zS2m9nghaVUfPYqrKtopisFKOgc_gst_qytut2XCNIsI1YmmfPIuwGiVHZtZdIBR-N6M-egyAcKn6qOyOeOaB_PSlZucMQAF"/><span class="font-headline-md text-headline-md font-bold tracking-tight text-surface-container-lowest">UniCore</span></div><p class="font-label-sm text-label-sm text-on-primary-container">One Platform. Every Academic Need</p></div><nav class="flex flex-col gap-space-xs px-space-sm mt-space-sm" data-active-classes="bg-secondary text-on-secondary font-medium rounded-lg shadow-sm border-l-4 border-secondary-fixed"><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-tint/20 hover:text-surface-container-lowest transition-colors font-body-md text-body-md" data-path="unicore-student-dashboard" href="#">Dashboard</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-tint/20 hover:text-surface-container-lowest transition-colors font-body-md text-body-md" data-path="unicore-online-course-registration" href="#">Course Registration</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-tint/20 hover:text-surface-container-lowest transition-colors font-body-md text-body-md" data-path="unicore-attendance" href="#">Attendance</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-tint/20 hover:text-surface-container-lowest transition-colors font-body-md text-body-md" data-path="unicore-grades-and-transcript" href="#">Grades &amp; Transcript</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-tint/20 hover:text-surface-container-lowest transition-colors font-body-md text-body-md" data-path="unicore-tuition-and-fees" href="#">Tuition &amp; Fees</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-tint/20 hover:text-surface-container-lowest transition-colors font-body-md text-body-md" data-path="unicore-academic-progress-graduation-tracker" href="#">Graduation Tracker</a></nav></div><div class="p-space-md m-space-sm rounded-lg bg-primary/40 flex flex-col gap-space-xs"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[16px] text-secondary-fixed">calendar_today</span><span class="font-label-sm text-label-sm text-surface-container-lowest">Fall 2024 Semester</span></div><p class="font-body-sm text-body-sm text-on-primary-container">B.S. Computer Science</p><div class="pt-space-xs"><a class="inline-flex items-center gap-space-xs font-label-md text-label-md text-secondary-fixed hover:text-secondary-fixed-dim transition-colors" data-path="academic-advisor" href="#"><span class="material-symbols-outlined text-[16px]">support_agent</span>Advisor Assistance</a></div></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-16 bg-surface-container-lowest border-b border-outline-variant/30 z-40 flex items-center justify-between px-gutter"><div class="flex flex-col"><h1 class="font-headline-sm text-headline-sm text-on-surface">Welcome back, Alex</h1><p class="font-body-sm text-body-sm text-on-surface-variant">Here's what is happening with your studies today.</p></div><div class="flex items-center gap-space-md"><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-space-sm text-[18px] text-on-surface-variant pointer-events-none">search</span><input class="w-80 h-9 pl-8 pr-space-md bg-surface-container-low rounded-lg font-body-sm text-body-sm text-on-surface placeholder:text-outline outline-none focus:ring-1 focus:ring-secondary transition-all" placeholder="Search courses, professors, assignments... /" type="text"/></div><div class="flex items-center gap-space-sm"><button aria-label="Notifications" class="relative p-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-1 right-1 flex items-center justify-center w-4 h-4 rounded-full bg-error font-label-sm text-[10px] text-on-error font-bold">3</span></button><button aria-label="Quick Help" class="p-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[22px]">help_outline</span></button></div><div class="flex items-center gap-space-sm pl-space-sm"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBr8kxWTgEfSRRKoGDJfyyQox92t3GZ97smzpecIOIzca_KllThggC3wHiG5-FOLzENh-_-GAp7XoyojPwxomhXkJeNW0mqpxqKRQiuwYDMQ8BGghWqhe9YzfuAQKYu4xhiR2fzuCKf1PRKf4ZhtIrc1r5U6y3g21lTVkjcmWU03pzDLDD06bQ4DChg9jq37_0c55z4tGpfuAYwIB1K2YsYQKfO9jtSHhy5WkcEyCMs"/><div class="flex flex-col"><span class="font-label-md text-label-md text-on-surface leading-tight">Alex Morgan</span><span class="font-label-sm text-label-sm text-on-surface-variant leading-tight">Junior</span></div></div></div></header><main class="w-full pt-16 min-h-screen bg-background"><div class="flex flex-col w-full">
+<div class="px-margin py-space-lg flex flex-col gap-space-lg">
+<!-- 1. Header & Quick Summary Action Bar -->
+<section class="flex flex-col xl:flex-row xl:items-end justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs max-w-4xl">
+<div class="flex flex-wrap items-center gap-space-sm">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-secondary-container/40 text-on-secondary-container font-label-sm text-label-sm uppercase tracking-wider font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+            On Track for Graduation
+          </span>
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">flag</span>
+            Senior Standing Approaching (72.7% Completed)
+          </span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight mt-1">
+          Academic Progress &amp; Graduation Tracker
+        </h1>
+<p class="font-body-md text-body-md text-on-surface-variant flex flex-wrap items-center gap-x-2">
+<span>Bachelor of Science in Computer Science</span>
+<span class="text-outline-variant">•</span>
+<span>Catalog Year 2022–2026</span>
+<span class="text-outline-variant">•</span>
+<span class="font-medium text-on-surface">Expected Graduation: Spring 2026</span>
+</p>
+</div>
+<div class="flex items-center gap-space-sm flex-wrap">
+<button class="inline-flex items-center gap-space-xs px-space-md py-2 rounded-lg bg-surface-container-lowest text-primary-container shadow-sm hover:bg-surface-container-low transition-colors font-label-md text-label-md" id="btn-degree-audit">
+<span class="material-symbols-outlined text-[18px] text-secondary">refresh</span>
+<span>Run Degree Audit</span>
+</button>
+<button class="inline-flex items-center gap-space-xs px-space-md py-2 rounded-lg bg-secondary text-on-secondary shadow-sm hover:opacity-95 transition-all font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Download Official Transcript</span>
+</button>
+</div>
+</section>
+<!-- 2. Degree Completion Cockpit / Progress Master Cards -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Main Visual Completion Gauge & Degree Metric -->
+<div class="lg:col-span-8 bg-surface-container-lowest rounded-full p-space-lg shadow-sm flex flex-col justify-between gap-space-lg">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-md">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider block">Degree Completion Velocity</span>
+<div class="flex items-baseline gap-space-xs mt-1">
+<span class="font-display-lg text-display-lg font-bold text-on-surface">96</span>
+<span class="font-headline-md text-headline-md text-on-surface-variant font-normal">/ 132 Credits Earned</span>
+<span class="ml-2 font-headline-sm text-headline-sm text-secondary font-semibold">72.7%</span>
+</div>
+</div>
+<div class="flex items-center gap-space-md bg-surface-container-low px-space-md py-space-sm rounded-xl">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Projected (Fall '24)</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">112 / 132 Credits</span>
+</div>
+<div class="h-8 w-px bg-outline-variant/40"></div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Remaining</span>
+<span class="font-headline-sm text-headline-sm text-error font-semibold">20 Credits</span>
+</div>
+</div>
+</div>
+<!-- Segmented Credit Progress Bar -->
+<div class="flex flex-col gap-space-xs">
+<div class="h-3 w-full bg-surface-container rounded-full overflow-hidden flex">
+<!-- Earned Credits (72.7%) -->
+<div class="h-full bg-secondary transition-all duration-500" style="width: 72.7%;" title="Earned: 96 Credits"></div>
+<!-- In Progress Credits (12.1% = 16 cr) -->
+<div class="h-full bg-secondary-fixed-dim/90 transition-all duration-500" style="width: 12.1%;" title="In Progress: 16 Credits"></div>
+<!-- Remaining Credits (15.2% = 20 cr) -->
+<div class="h-full bg-surface-container-high transition-all duration-500" style="width: 15.2%;" title="Remaining: 20 Credits"></div>
+</div>
+<div class="flex items-center justify-between text-body-sm text-on-surface-variant font-body-sm pt-1">
+<div class="flex items-center gap-space-xs">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+<span>Earned (96 cr)</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary-fixed-dim"></span>
+<span>Enrolled Current (16 cr)</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="w-2.5 h-2.5 rounded-full bg-surface-container-high"></span>
+<span>Unfulfilled Requirement (20 cr)</span>
+</div>
+</div>
+</div>
+<!-- Academic Standing Stat Strip -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-sm pt-space-xs">
+<div class="bg-surface-container-low p-space-md rounded-xl flex flex-col justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Cumulative GPA</span>
+<div class="flex items-baseline gap-1 mt-1">
+<span class="font-headline-lg text-headline-lg font-bold text-on-surface">3.78</span>
+<span class="font-label-md text-label-md text-on-surface-variant">/ 4.00</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-medium mt-1">Magna Cum Laude Pace</span>
+</div>
+<div class="bg-surface-container-low p-space-md rounded-xl flex flex-col justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Academic Honors</span>
+<div class="flex items-center gap-1.5 mt-1">
+<span class="material-symbols-outlined text-secondary text-[20px]">military_tech</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Dean's List</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1">4 Consecutive Semesters</span>
+</div>
+<div class="bg-surface-container-low p-space-md rounded-xl flex flex-col justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Residency Credits</span>
+<div class="flex items-baseline gap-1 mt-1">
+<span class="font-headline-lg text-headline-lg font-bold text-on-surface">64</span>
+<span class="font-label-md text-label-md text-on-surface-variant">/ 30 Req</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-medium mt-1">Requirement Satisfied</span>
+</div>
+</div>
+</div>
+<!-- Assigned Advisor & Graduation Readiness Card -->
+<div class="lg:col-span-4 bg-surface-container-lowest rounded-full p-space-lg shadow-sm flex flex-col justify-between gap-space-md">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Graduation Advisor</span>
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-secondary bg-secondary-container/30 px-2 py-0.5 rounded-full font-medium">Assigned</span>
+</div>
+<div class="flex items-start gap-space-md mt-1">
+<img class="w-14 h-14 rounded-full object-cover shadow-sm flex-shrink-0" data-alt="Professional portrait of Dr. Amanda Wright, female faculty advisor wearing glasses in a modern university computer science faculty lounge with soft natural studio lighting and warm academic library background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrWnXHeokUFyUMQ2ZmwEEdmiXl25AyYQfn0vUW9XZMhSdyKt79tCd1ivc-LPTqhctgc0b_IVW6th-cwd54voDN7rHQoXl_GUTfjXgkTzFj2Zd-rwGT-kbGX9m3GLnkTNAQkIPKIQwi_kuJlIPeiKn2e5uwPoCGCxngBZCD4LWr5Hql9bHSvakizfSIWrPw5JsEZBZwLEhE3a4r6wwNwz50LzYRvHpD4xRet1RAsjyq"/>
+<div class="flex flex-col min-w-0">
+<h3 class="font-headline-sm text-headline-sm text-on-surface truncate">Dr. Amanda Wright</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Dept. of Computer Science &amp; Eng.</p>
+<span class="font-label-sm text-label-sm text-outline mt-0.5">Office: CS Complex 418</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded-lg flex items-center justify-between mt-1">
+<div class="flex items-center gap-space-xs text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[18px] text-secondary">event_available</span>
+<span>Next Audit Window: Nov 15</span>
+</div>
+<span class="font-label-sm text-label-sm font-semibold text-secondary">Open</span>
+</div>
+</div>
+<div class="pt-space-xs flex flex-col gap-space-xs">
+<a class="w-full inline-flex items-center justify-center gap-space-xs py-2.5 px-space-md rounded-lg bg-primary-container text-surface-container-lowest hover:bg-primary-container/90 transition-colors font-label-md text-label-md shadow-sm" href="#">
+<span class="material-symbols-outlined text-[18px]">calendar_month</span>
+<span>Schedule Graduation Review</span>
+</a>
+<p class="font-label-sm text-label-sm text-center text-on-surface-variant mt-1">Mandatory consultation for Degree Clearance</p>
+</div>
+</div>
+</section>
+<!-- 3. Remaining Graduation Requirements Breakdown (3 Structural Modules) -->
+<section class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Graduation Requirements Audit</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Tracking mandatory competencies toward the 132-credit threshold</p>
+</div>
+<div class="flex items-center gap-space-xs bg-surface-container-low p-1 rounded-lg">
+<button class="px-space-md py-1 rounded bg-surface-container-lowest font-label-sm text-label-sm text-on-surface shadow-xs">Structured View</button>
+<button class="px-space-md py-1 rounded font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-colors">Compact View</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Module 1: Major Core Requirements -->
+<div class="bg-surface-container-lowest rounded-full p-space-lg shadow-sm flex flex-col justify-between">
+<div class="flex flex-col gap-space-md">
+<div class="flex items-start justify-between">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Core Discipline</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Major Core</h3>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container/40 text-on-secondary-container font-label-sm text-label-sm font-semibold">90% Met</span>
+</div>
+<!-- Metric Progress -->
+<div>
+<div class="flex items-center justify-between font-body-sm text-body-sm mb-1.5">
+<span class="text-on-surface font-semibold">54 / 60 Credits</span>
+<span class="text-on-surface-variant">2 Courses Left</span>
+</div>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 90%;"></div>
+</div>
+</div>
+<!-- Course Checklist -->
+<div class="flex flex-col gap-space-xs pt-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Remaining Curriculum</span>
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low">
+<div class="flex items-center gap-2 min-w-0">
+<span class="material-symbols-outlined text-[18px] text-secondary">timelapse</span>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface font-semibold truncate">CS 412: Distributed Systems</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">3.0 Cr • In Progress (Fall '24)</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 bg-secondary-container/50 text-on-secondary-container rounded font-medium">Enrolled</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low">
+<div class="flex items-center gap-2 min-w-0">
+<span class="material-symbols-outlined text-[18px] text-secondary">timelapse</span>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface font-semibold truncate">CS 480: Machine Learning</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">3.0 Cr • In Progress (Fall '24)</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 bg-secondary-container/50 text-on-secondary-container rounded font-medium">Enrolled</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low/60">
+<div class="flex items-center gap-2 min-w-0">
+<span class="material-symbols-outlined text-[18px] text-outline">radio_button_unchecked</span>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface font-semibold truncate">CS 490: Senior Capstone I</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">3.0 Cr • Req. Spring 2025</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 bg-surface-container text-on-surface-variant rounded">Pending</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low/60">
+<div class="flex items-center gap-2 min-w-0">
+<span class="material-symbols-outlined text-[18px] text-outline">radio_button_unchecked</span>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface font-semibold truncate">CS 491: Senior Capstone II</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">3.0 Cr • Req. Fall 2025</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 bg-surface-container text-on-surface-variant rounded">Pending</span>
+</div>
+</div>
+</div>
+<div class="pt-space-md border-t border-outline-variant/20 flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-secondary font-medium">Prerequisites Satisfied</span>
+<span class="material-symbols-outlined text-secondary text-[18px]">verified</span>
+</div>
+</div>
+<!-- Module 2: Concentration & Technical Electives -->
+<div class="bg-surface-container-lowest rounded-full p-space-lg shadow-sm flex flex-col justify-between">
+<div class="flex flex-col gap-space-md">
+<div class="flex items-start justify-between">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Specialization</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Tech Electives</h3>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm font-semibold">50% Met</span>
+</div>
+<!-- Metric Progress -->
+<div>
+<div class="flex items-center justify-between font-body-sm text-body-sm mb-1.5">
+<span class="text-on-surface font-semibold">12 / 24 Credits</span>
+<span class="text-on-surface-variant">4 Courses Left</span>
+</div>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 50%;"></div>
+</div>
+</div>
+<!-- Highlights & Remaining Options Preview -->
+<div class="flex flex-col gap-space-xs pt-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Completed Focus</span>
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-secondary">check_circle</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold">DATA 301: Cloud Computing</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">3.0 Cr • Grade: A (Spring '24)</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm font-semibold text-secondary">Passed</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-secondary">check_circle</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold">CS 370: Database Systems</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">3.0 Cr • Grade: A- (Fall '23)</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm font-semibold text-secondary">Passed</span>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container-low/50 flex flex-col gap-1 mt-1">
+<span class="font-label-sm text-label-sm text-on-surface font-medium">Eligible Elective Catalog Slots</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                  Select 12.0 credits from CS 440 (Compilers), CS 462 (Cybersecurity), or DATA 410 (Big Data Eng).
+                </p>
+</div>
+</div>
+</div>
+<div class="pt-space-md border-t border-outline-variant/20 flex items-center justify-between">
+<a class="font-label-sm text-label-sm text-secondary font-medium hover:underline inline-flex items-center gap-1" href="#">
+              Browse Elective Offerings
+              <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+<span class="font-label-sm text-label-sm text-on-surface-variant">12 cr remaining</span>
+</div>
+</div>
+<!-- Module 3: General Education & University Core -->
+<div class="bg-surface-container-lowest rounded-full p-space-lg shadow-sm flex flex-col justify-between">
+<div class="flex flex-col gap-space-md">
+<div class="flex items-start justify-between">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Broad Foundation</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">General Education</h3>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container/40 text-on-secondary-container font-label-sm text-label-sm font-semibold">83.3% Met</span>
+</div>
+<!-- Metric Progress -->
+<div>
+<div class="flex items-center justify-between font-body-sm text-body-sm mb-1.5">
+<span class="text-on-surface font-semibold">30 / 36 Credits</span>
+<span class="text-on-surface-variant">1 Course Left</span>
+</div>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 83.3%;"></div>
+</div>
+</div>
+<!-- Course Checklist -->
+<div class="flex flex-col gap-space-xs pt-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Final Requirement</span>
+<div class="p-3 rounded-lg bg-secondary-container/20 border-l-4 border-secondary flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md font-semibold text-on-surface">Humanities &amp; Ethics</span>
+<span class="font-label-sm text-label-sm text-secondary font-bold">1 Course Req</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                  Choose between <strong class="text-on-surface">ENG 302</strong> (Advanced Professional Ethics) or <strong class="text-on-surface">PHIL 205</strong> (Tech &amp; Society).
+                </p>
+<div class="flex items-center gap-1.5 text-secondary font-label-sm text-label-sm pt-1">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span>Eligible for Spring 2025 registration</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low mt-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-secondary">check_circle</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Social Sciences &amp; Math</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">MATH 240, PHYS 202, ART 110, HIST 101</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-semibold">Complete</span>
+</div>
+</div>
+</div>
+<div class="pt-space-md border-t border-outline-variant/20 flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-secondary font-medium">Core Humanities Pending</span>
+<span class="material-symbols-outlined text-secondary text-[18px]">rule</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. Semester-by-Semester Transcript & Academic History Section -->
+<section class="bg-surface-container-lowest rounded-full p-space-lg shadow-sm flex flex-col gap-space-lg">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Academic History &amp; Official Term Records</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Validated grade point averages, transcripted credit weighting, and term standings</p>
+</div>
+<!-- Filter bar -->
+<div class="flex items-center gap-space-sm flex-wrap">
+<div class="flex items-center bg-surface-container-low rounded-lg p-0.5">
+<button class="term-filter-btn px-3 py-1.5 rounded-lg bg-surface-container-lowest text-on-surface font-label-md text-label-md shadow-xs" data-target="all">All Semesters</button>
+<button class="term-filter-btn px-3 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors" data-target="fall24">Fall 2024</button>
+<button class="term-filter-btn px-3 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors" data-target="spring24">Spring 2024</button>
+<button class="term-filter-btn px-3 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors" data-target="fall23">Fall 2023</button>
+</div>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-2.5 text-[16px] text-outline">search</span>
+<input class="h-8 pl-8 pr-3 bg-surface-container-low rounded-lg font-body-sm text-body-sm text-on-surface placeholder:text-outline outline-none focus:ring-1 focus:ring-secondary w-44" id="transcript-search" placeholder="Filter courses..." type="text"/>
+</div>
+</div>
+</div>
+<!-- Term Records Accordion List -->
+<div class="flex flex-col gap-space-md" id="transcript-terms-container">
+<!-- Term 1: Fall 2024 (In Progress) -->
+<div class="term-card bg-surface-container-low/70 rounded-xl overflow-hidden flex flex-col" data-term="fall24">
+<div class="px-space-md py-3 bg-surface-container flex flex-wrap items-center justify-between gap-space-sm cursor-pointer" onclick="toggleTerm('term-fall-24')">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[20px]">pending</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Fall 2024 (In Progress / Current)</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container/60 text-on-secondary-container font-label-sm text-label-sm font-semibold">Active Term</span>
+</div>
+<div class="flex items-center gap-space-md text-body-sm text-on-surface">
+<span>Term Credits: <strong>16.0</strong></span>
+<span class="text-outline-variant">•</span>
+<span>Midterm Projected GPA: <strong class="text-secondary">3.82</strong></span>
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant transition-transform" id="icon-term-fall-24">expand_more</span>
+</div>
+</div>
+<div class="overflow-x-auto" id="term-fall-24">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-lowest/80 text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">
+<th class="py-2.5 px-space-md">Course Code</th>
+<th class="py-2.5 px-space-md">Course Title</th>
+<th class="py-2.5 px-space-md">Department</th>
+<th class="py-2.5 px-space-md text-center">Credit Hours</th>
+<th class="py-2.5 px-space-md text-center">Current Grade</th>
+<th class="py-2.5 px-space-md text-right">Proj. Quality Points</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container font-body-sm text-body-sm text-on-surface bg-surface-container-lowest">
+<tr class="course-row hover:bg-secondary-container/10 transition-colors">
+<td class="py-3 px-space-md font-semibold text-primary-container">CS 301</td>
+<td class="py-3 px-space-md">Data Structures &amp; Algorithms</td>
+<td class="py-3 px-space-md text-on-surface-variant">Computer Science</td>
+<td class="py-3 px-space-md text-center font-mono">4.0</td>
+<td class="py-3 px-space-md text-center"><span class="px-2 py-0.5 rounded bg-surface-container font-semibold text-secondary">A (Midterm)</span></td>
+<td class="py-3 px-space-md text-right font-mono font-medium">16.0</td>
+</tr>
+<tr class="course-row hover:bg-secondary-container/10 transition-colors">
+<td class="py-3 px-space-md font-semibold text-primary-container">CS 345</td>
+<td class="py-3 px-space-md">Software Engineering Methods</td>
+<td class="py-3 px-space-md text-on-surface-variant">Computer Science</td>
+<td class="py-3 px-space-md text-center font-mono">3.0</td>
+<td class="py-3 px-space-md text-center"><span class="px-2 py-0.5 rounded bg-surface-container font-semibold text-secondary">A- (Midterm)</span></td>
+<td class="py-3 px-space-md text-right font-mono font-medium">11.1</td>
+</tr>
+<tr class="course-row hover:bg-secondary-container/10 transition-colors">
+<td class="py-3 px-space-md font-semibold text-primary-container">MATH 240</td>
+<td class="py-3 px-space-md">Linear Algebra &amp; Applications</td>
+<td class="py-3 px-space-md text-on-surface-variant">Mathematics</td>
+<td class="py-3 px-space-md text-center font-mono">3.0</td>
+<td class="py-3 px-space-md text-center"><span class="px-2 py-0.5 rounded bg-surface-container font-semibold text-secondary">A (Midterm)</span></td>
+<td class="py-3 px-space-md text-right font-mono font-medium">12.0</td>
+</tr>
+<tr class="course-row hover:bg-secondary-container/10 transition-colors">
+<td class="py-3 px-space-md font-semibold text-primary-container">PHYS 202</td>
+<td class="py-3 px-space-md">General Physics II (Calculus-based)</td>
+<td class="py-3 px-space-md text-on-surface-variant">Physics</td>
+<td class="py-3 px-space-md text-center font-mono">4.0</td>
+<td class="py-3 px-space-md text-center"><span class="px-2 py-0.5 rounded bg-surface-container font-semibold text-secondary">B+ (Midterm)</span></td>
+<td class="py-3 px-space-md text-right font-mono font-medium">13.2</td>
+</tr>
+<tr class="course-row hover:bg-secondary-container/10 transition-colors">
+<td class="py-3 px-space-md font-semibold text-primary-container">ENG 215</td>
+<td class="py-3 px-space-md">Technical Communication &amp; Reports</td>
+<td class="py-3 px-space-md text-on-surface-variant">English &amp; Comm.</td>
+<td class="py-3 px-space-md text-center font-mono">3.0</td>
+<td class="py-3 px-space-md text-center"><span class="px-2 py-0.5 rounded bg-surface-container font-semibold text-secondary">A (Midterm)</span></td>
+<td class="py-3 px-space-md text-right font-mono font-medium">12.0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Term 2: Spring 2024 (Completed) -->
+<div class="term-card bg-surface-container-low/70 rounded-xl overflow-hidden flex flex-col" data-term="spring24">
+<div class="px-space-md py-3 bg-surface-container flex flex-wrap items-center justify-between gap-space-sm cursor-pointer" onclick="toggleTerm('term-spring-24')">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Spring 2024 (Completed)</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container/40 text-on-secondary font-label-sm text-label-sm font-semibold">Dean's Honor Roll</span>
+</div>
+<div class="flex items-center gap-space-md text-body-sm text-on-surface">
+<span>Term Credits: <strong>17.0</strong></span>
+<span class="text-outline-variant">•</span>
+<span>Final Term GPA: <strong class="text-secondary">3.84</strong></span>
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant transition-transform" id="icon-term-spring-24">expand_more</span>
+</div>
+</div>
+<div class="overflow-x-auto" id="term-spring-24">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-lowest/80 text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">
+<th class="py-2.5 px-space-md">Course Code</th>
+<th class="py-2.5 px-space-md">Course Title</th>
+<th class="py-2.5 px-space-md">Department</th>
+<th class="py-2.5 px-space-md text-center">Credit Hours</th>
+<th class="py-2.5 px-space-md text-center">Final Grade</th>
+<th class="py-2.5 px-space-md text-right">Quality Points</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container font-body-sm text-body-sm text-on-surface bg-surface-container-lowest">
+<tr class="course-row hover:bg-secondary-container/10 transition-colors">
+<td class="py-3 px-space-md font-semibold text-primary-container">CS 240</td>
+<td class="py-3 px-space-md">Computer Architecture &amp; Systems</td>
+<td class="py-3 px-space-md text-on-surface-variant">Computer Science</td>
+<td class="py-3 px-space-md text-center font-mono">4.0</td>
+<td class="py-3 px-space-md text-center"><span class="px-2.5 py-0.5 rounded bg-secondary-container/40 text-on-secondary font-bold text-label-sm">A</span></td>
+<td class="py-3 px-space-md text-right font-mono font-medium">16.0</td>
+</tr>
+<tr class="course-row hover:bg-secondary-container/10 transition-colors">
+<td class="py-3 px-space-md font-semibold text-primary-container">MATH 220</td>
+<td class="py-3 px-space-md">Multivariate Calculus</td>
+<td class="py-3 px-space-md text-on-surface-variant">Mathematics</td>
+<td class="py-3 px-space-md text-center font-mono">4.0</td>
+<td class="py-3 px-space-md text-center"><span class="px-2.5 py-0.5 rounded bg-secondary-container/40 text-on-secondary font-bold text-label-sm">A-</span></td>
+<td class="py-3 px-space-md text-right font-mono font-medium">14.8</td>
+</tr>
+<tr class="course-row hover:bg-secondary-container/10 transition-colors">
+<td class="py-3 px-space-md font-semibold text-primary-container">CS 225</td>
+<td class="py-3 px-space-md">Discrete Mathematical Structures</td>
+<td class="py-3 px-space-md text-on-surface-variant">Computer Science</td>
+<td class="py-3 px-space-md text-center font-mono">3.0</td>
+<td class="py-3 px-space-md text-center"><span class="px-2.5 py-0.5 rounded bg-secondary-container/40 text-on-secondary font-bold text-label-sm">A</span></td>
+<td class="py-3 px-space-md text-right font-mono font-medium">12.0</td>
+</tr>
+<tr class="course-row hover:bg-secondary-container/10 transition-colors">
+<td class="py-3 px-space-md font-semibold text-primary-container">ENG 102</td>
+<td class="py-3 px-space-md">Academic Research &amp; Writing II</td>
+<td class="py-3 px-space-md text-on-surface-variant">English</td>
+<td class="py-3 px-space-md text-center font-mono">3.0</td>
+<td class="py-3 px-space-md text-center"><span class="px-2.5 py-0.5 rounded bg-surface-container-high text-on-surface font-bold text-label-sm">B+</span></td>
+<td class="py-3 px-space-md text-right font-mono font-medium">9.9</td>
+</tr>
+<tr class="course-row hover:bg-secondary-container/10 transition-colors">
+<td class="py-3 px-space-md font-semibold text-primary-container">ART 110</td>
+<td class="py-3 px-space-md">Visual Arts &amp; Modern Design Gen Ed</td>
+<td class="py-3 px-space-md text-on-surface-variant">Fine Arts</td>
+<td class="py-3 px-space-md text-center font-mono">3.0</td>
+<td class="py-3 px-space-md text-center"><span class="px-2.5 py-0.5 rounded bg-secondary-container/40 text-on-secondary font-bold text-label-sm">A</span></td>
+<td class="py-3 px-space-md text-right font-mono font-medium">12.0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Term 3: Fall 2023 (Completed) -->
+<div class="term-card bg-surface-container-low/70 rounded-xl overflow-hidden flex flex-col" data-term="fall23">
+<div class="px-space-md py-3 bg-surface-container flex flex-wrap items-center justify-between gap-space-sm cursor-pointer" onclick="toggleTerm('term-fall-23')">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Fall 2023 (Completed)</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container/40 text-on-secondary font-label-sm text-label-sm font-semibold">Honors List</span>
+</div>
+<div class="flex items-center gap-space-md text-body-sm text-on-surface">
+<span>Term Credits: <strong>15.0</strong></span>
+<span class="text-outline-variant">•</span>
+<span>Final Term GPA: <strong class="text-secondary">3.75</strong></span>
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant transition-transform" id="icon-term-fall-23">expand_more</span>
+</div>
+</div>
+<div class="overflow-x-auto" id="term-fall-23">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-lowest/80 text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">
+<th class="py-2.5 px-space-md">Course Code</th>
+<th class="py-2.5 px-space-md">Course Title</th>
+<th class="py-2.5 px-space-md">Department</th>
+<th class="py-2.5 px-space-md text-center">Credit Hours</th>
+<th class="py-2.5 px-space-md text-center">Final Grade</th>
+<th class="py-2.5 px-space-md text-right">Quality Points</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container font-body-sm text-body-sm text-on-surface bg-surface-container-lowest">
+<tr class="course-row hover:bg-secondary-container/10 transition-colors">
+<td class="py-3 px-space-md font-semibold text-primary-container">CS 180</td>
+<td class="py-3 px-space-md">Introduction to Object-Oriented Programming</td>
+<td class="py-3 px-space-md text-on-surface-variant">Computer Science</td>
+<td class="py-3 px-space-md text-center font-mono">4.0</td>
+<td class="py-3 px-space-md text-center"><span class="px-2.5 py-0.5 rounded bg-secondary-container/40 text-on-secondary font-bold text-label-sm">A</span></td>
+<td class="py-3 px-space-md text-right font-mono font-medium">16.0</td>
+</tr>
+<tr class="course-row hover:bg-secondary-container/10 transition-colors">
+<td class="py-3 px-space-md font-semibold text-primary-container">MATH 161</td>
+<td class="py-3 px-space-md">Calculus I &amp; Analytic Geometry</td>
+<td class="py-3 px-space-md text-on-surface-variant">Mathematics</td>
+<td class="py-3 px-space-md text-center font-mono">4.0</td>
+<td class="py-3 px-space-md text-center"><span class="px-2.5 py-0.5 rounded bg-secondary-container/40 text-on-secondary font-bold text-label-sm">A</span></td>
+<td class="py-3 px-space-md text-right font-mono font-medium">16.0</td>
+</tr>
+<tr class="course-row hover:bg-secondary-container/10 transition-colors">
+<td class="py-3 px-space-md font-semibold text-primary-container">HIST 101</td>
+<td class="py-3 px-space-md">World Civilizations to 1500</td>
+<td class="py-3 px-space-md text-on-surface-variant">History</td>
+<td class="py-3 px-space-md text-center font-mono">3.0</td>
+<td class="py-3 px-space-md text-center"><span class="px-2.5 py-0.5 rounded bg-secondary-container/40 text-on-secondary font-bold text-label-sm">A-</span></td>
+<td class="py-3 px-space-md text-right font-mono font-medium">11.1</td>
+</tr>
+<tr class="course-row hover:bg-secondary-container/10 transition-colors">
+<td class="py-3 px-space-md font-semibold text-primary-container">CHEM 105</td>
+<td class="py-3 px-space-md">General Chemistry I &amp; Lab</td>
+<td class="py-3 px-space-md text-on-surface-variant">Chemistry</td>
+<td class="py-3 px-space-md text-center font-mono">4.0</td>
+<td class="py-3 px-space-md text-center"><span class="px-2.5 py-0.5 rounded bg-surface-container-high text-on-surface font-bold text-label-sm">B</span></td>
+<td class="py-3 px-space-md text-right font-mono font-medium">12.0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Transcript Cumulative Summary Strip -->
+<div class="p-space-md rounded-xl bg-primary-container text-surface-container-lowest flex flex-col md:flex-row items-center justify-between gap-space-md shadow-sm">
+<div class="flex items-center gap-space-sm">
+<div class="p-2 rounded-lg bg-surface-tint/30 text-secondary-fixed">
+<span class="material-symbols-outlined text-[24px]">workspace_premium</span>
+</div>
+<div>
+<span class="font-headline-sm text-headline-sm block">Official Institutional Transcript Ledger</span>
+<span class="font-body-sm text-body-sm text-on-primary-container">Verified by the Office of the University Registrar • Sealed Record</span>
+</div>
+</div>
+<div class="flex items-center gap-space-lg flex-wrap">
+<div class="flex flex-col items-start md:items-end">
+<span class="font-label-sm text-label-sm text-on-primary-container uppercase">Earned Quality Points</span>
+<span class="font-headline-md text-headline-md font-bold text-surface-container-lowest">362.88</span>
+</div>
+<div class="h-8 w-px bg-surface-tint/40 hidden sm:block"></div>
+<div class="flex flex-col items-start md:items-end">
+<span class="font-label-sm text-label-sm text-on-primary-container uppercase">Transcripted Credits</span>
+<span class="font-headline-md text-headline-md font-bold text-surface-container-lowest">96.0</span>
+</div>
+<div class="h-8 w-px bg-surface-tint/40 hidden sm:block"></div>
+<div class="flex flex-col items-start md:items-end">
+<span class="font-label-sm text-label-sm text-on-primary-container uppercase">Cumulative Institutional GPA</span>
+<div class="flex items-center gap-1.5">
+<span class="font-headline-md text-headline-md font-bold text-secondary-fixed">3.78</span>
+<span class="px-1.5 py-0.5 rounded bg-secondary-fixed/20 text-secondary-fixed text-[11px] font-semibold">GOOD STANDING</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+<script>
+  function toggleTerm(id) {
+    const el = document.getElementById(id);
+    const icon = document.getElementById('icon-' + id);
+    if (el) {
+      if (el.classList.contains('hidden')) {
+        el.classList.remove('hidden');
+        if (icon) icon.classList.remove('rotate-180');
+      } else {
+        el.classList.add('hidden');
+        if (icon) icon.classList.add('rotate-180');
+      }
+    }
+  }
+
+  // Interactive search across course rows
+  const searchInput = document.getElementById('transcript-search');
+  if (searchInput) {
+    searchInput.addEventListener('input', (e) => {
+      const query = e.target.value.toLowerCase().trim();
+      const rows = document.querySelectorAll('.course-row');
+      rows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        row.style.display = text.includes(query) ? '' : 'none';
+      });
+    });
+  }
+
+  // Interactive term selector buttons
+  const filterBtns = document.querySelectorAll('.term-filter-btn');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => {
+        b.classList.remove('bg-surface-container-lowest', 'text-on-surface', 'shadow-xs');
+        b.classList.add('text-on-surface-variant');
+      });
+      btn.classList.add('bg-surface-container-lowest', 'text-on-surface', 'shadow-xs');
+      btn.classList.remove('text-on-surface-variant');
+
+      const target = btn.getAttribute('data-target');
+      const termCards = document.querySelectorAll('.term-card');
+      termCards.forEach(card => {
+        if (target === 'all' || card.getAttribute('data-term') === target) {
+          card.style.display = '';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  });
+
+  // Degree audit button simulated toast/feedback
+  const auditBtn = document.getElementById('btn-degree-audit');
+  if (auditBtn) {
+    auditBtn.addEventListener('click', () => {
+      const originalText = auditBtn.innerHTML;
+      auditBtn.innerHTML = '<span class="material-symbols-outlined text-[18px] animate-spin text-secondary">sync</span><span>Auditing Curriculum...</span>';
+      setTimeout(() => {
+        auditBtn.innerHTML = '<span class="material-symbols-outlined text-[18px] text-secondary">check</span><span>Audit Synced Just Now</span>';
+        setTimeout(() => {
+          auditBtn.innerHTML = originalText;
+        }, 3000);
+      }, 1000);
+    });
+  }
+</script></main></div></body></html>
