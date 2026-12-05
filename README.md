@@ -10,13 +10,13 @@ UniCore is a proposed web-based Student Management System for a single universit
 - [Software Architecture Task 3](docs/architecture/Software_Architecture_Task3.pdf)
 
 ## Initial UI designs
-- [Sign In](design/screens/sign-in.png) Â· [HTML](design/prototypes/sign-in.html)
-- [Student Dashboard](design/screens/student-dashboard.png) Â· [HTML](design/prototypes/student-dashboard.html)
-- [Online Course Registration](design/screens/online-course-registration.png) Â· [HTML](design/prototypes/online-course-registration.html)
-- [Instructor Dashboard](design/screens/instructor-dashboard.png) Â· [HTML](design/prototypes/instructor-dashboard.html)
-- [Administrator & Faculty Portal](design/screens/administrator-faculty-portal.png) Â· [HTML](design/prototypes/administrator-faculty-portal.html)
-- [Tuition & Fees](design/screens/tuition-and-fees.png) Â· [HTML](design/prototypes/tuition-and-fees.html)
-- [Academic Progress & Graduation Tracker](design/screens/academic-progress-graduation-tracker.png) Â· [HTML](design/prototypes/academic-progress-graduation-tracker.html)
+- [Sign In](design/screens/sign-in.png) Ã‚| [HTML](design/prototypes/sign-in.html)
+- [Student Dashboard](design/screens/student-dashboard.png) Ã‚| [HTML](design/prototypes/student-dashboard.html)
+- [Online Course Registration](design/screens/online-course-registration.png) Ã‚| [HTML](design/prototypes/online-course-registration.html)
+- [Instructor Dashboard](design/screens/instructor-dashboard.png) Ã‚| [HTML](design/prototypes/instructor-dashboard.html)
+- [Administrator & Faculty Portal](design/screens/administrator-faculty-portal.png) Ã‚| [HTML](design/prototypes/administrator-faculty-portal.html)
+- [Tuition & Fees](design/screens/tuition-and-fees.png) Ã‚| [HTML](design/prototypes/tuition-and-fees.html)
+- [Academic Progress & Graduation Tracker](design/screens/academic-progress-graduation-tracker.png) Ã‚| [HTML](design/prototypes/academic-progress-graduation-tracker.html)
 
 See [design documentation](design/README.md) and the [shared design system](design/system/UniCore-Design-System.md).
 
