@@ -1,3 +1,3 @@
-# Tests
+# Frontend
 
-Automated tests have not been added yet. Add unit, integration, and end-to-end tests as implementation progresses.
+Frontend implementation has not started. The target is a responsive web application; the framework is not selected yet.
