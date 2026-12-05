@@ -2,41 +2,44 @@
 
 > Academic Software Engineering project | Work in Progress
 
-UniCore is a proposed web-based Student Management System for a single university. It aims to centralize academic and administrative workflows for students, instructors, and administrators.
+UniCore is a proposed web-based Student Management System for a single university, intended to centralize academic and administrative workflows for students, instructors, and administrators.
 
-## Current project materials
-- Project presentation, business requirements, and initial UI concepts: [`docs/UniCore_SRE_Presentation.pdf`](docs/UniCore_SRE_Presentation.pdf)
-- Requirements Engineering deliverables: [`docs/requirements/Requirements_Engineering.pdf`](docs/requirements/Requirements_Engineering.pdf)
-- Software Architecture Task 3: [`docs/architecture/Software_Architecture_Task3.pdf`](docs/architecture/Software_Architecture_Task3.pdf)
-- Extracted screen mockups: [`design/ui-screens/`](design/ui-screens/)
+## Project documentation
+- [Project presentation and initial UI overview](docs/presentation/UniCore_SRE_Presentation.pdf)
+- [Requirements Engineering deliverables](docs/requirements/Requirements_Engineering.pdf)
+- [Software Architecture Task 3](docs/architecture/Software_Architecture_Task3.pdf)
 
-## Planned system scope
-- Student profiles and academic records
-- Course catalog and course enrollment
-- Attendance and grade management
-- GPA, schedules, and transcripts
-- Tuition fees and payment-status tracking
-- Administrative dashboards and reports
+## Initial UI designs
+- [Sign In](design/screens/sign-in.png) Â· [HTML](design/prototypes/sign-in.html)
+- [Student Dashboard](design/screens/student-dashboard.png) Â· [HTML](design/prototypes/student-dashboard.html)
+- [Online Course Registration](design/screens/online-course-registration.png) Â· [HTML](design/prototypes/online-course-registration.html)
+- [Instructor Dashboard](design/screens/instructor-dashboard.png) Â· [HTML](design/prototypes/instructor-dashboard.html)
+- [Administrator & Faculty Portal](design/screens/administrator-faculty-portal.png) Â· [HTML](design/prototypes/administrator-faculty-portal.html)
+- [Tuition & Fees](design/screens/tuition-and-fees.png) Â· [HTML](design/prototypes/tuition-and-fees.html)
+- [Academic Progress & Graduation Tracker](design/screens/academic-progress-graduation-tracker.png) Â· [HTML](design/prototypes/academic-progress-graduation-tracker.html)
+
+See [design documentation](design/README.md) and the [shared design system](design/system/UniCore-Design-System.md).
+
+## Planned scope
+Student profiles and academic records, course catalog and enrollment, attendance and grades, GPA and schedules, tuition and payment-status tracking, administrative dashboards and reports.
 
 ## Proposed technical direction
-- Frontend: responsive web application; framework not selected yet
-- Backend: Python; Django/DRF preferred candidate, FastAPI also under evaluation
-- Database: PostgreSQL proposed
-- Communication: HTTPS/REST API
-- External payment verification: planned; provider not selected
+- **Frontend:** Responsive web application; framework not selected.
+- **Backend:** Python; Django/DRF preferred candidate, FastAPI also under evaluation.
+- **Database:** PostgreSQL proposed.
+- **Communication:** HTTPS/REST API.
 
 These are planning decisions, not a claim that the application has already been implemented.
 
 ## Repository structure
-- `docs/` – project presentation, requirements, and architecture documentation
-- `design/ui-screens/` – initial UI screen mockups grouped by user experience area
-- `frontend/` – frontend implementation (not started)
-- `backend/` – backend implementation (not started)
-- `database/` – database design and migrations (not started)
-- `tests/` – automated tests (not started)
-
-## UI design note
-The PNG screen previews in `design/ui-screens/` are crops taken from the initial UI-design slides in the project presentation. They are provided for convenient viewing; the complete original presentation is retained in `docs/`. Illustrative sample data in the mockups is not real student data.
+```text
+docs/       Project presentation, requirements, architecture
+design/     Screen previews, HTML prototypes, shared design system
+backend/    Planned backend implementation
+frontend/   Planned frontend implementation
+database/   Planned schema and database documentation
+tests/      Planned automated tests
+```
 
 ## Team
 - Nour Elsayed Elsbaay
@@ -44,7 +47,7 @@ The PNG screen previews in `design/ui-screens/` are crops taken from the initial
 - Shahd Fathy Mahmoud
 
 ## Development status
-The repository currently contains academic documentation, requirements, architecture planning, and initial UI concepts. Backend APIs, frontend implementation, database integration, and end-to-end tests are not yet included.
+The repository currently contains academic documentation, requirements, architecture planning, UI previews, and HTML prototypes. Backend APIs, frontend integration, database implementation, and automated tests are not yet complete.
 
 ## Safety and privacy
-This is an academic prototype. Do not commit real student records, passwords, API keys, payment credentials, or other confidential information.
+Do not commit real student records, passwords, API keys, payment credentials, or other confidential information.
