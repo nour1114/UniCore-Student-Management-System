@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UniCore | GPA Prediction Demo</title>
+<style>
+:root{--navy:#14263D;--teal:#1F8A83;--bg:#F4F7FB;--ink:#203044;--muted:#66778b;--line:#dce5ee;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px Inter,Arial,sans-serif}
+header{background:var(--navy);color:white;padding:28px max(22px,calc((100% - 1100px)/2))}
+header .eyebrow{color:#9bd8d2;letter-spacing:.12em;font-size:12px;font-weight:700}
+h1{margin:8px 0 6px;font-size:30px}header p{margin:0;color:#d6e0e9}
+main{max-width:1100px;margin:26px auto;padding:0 20px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:white;border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 3px 12px #14263d0a}
+.kpi strong{font-size:28px;color:var(--navy);display:block}.kpi span{color:var(--muted);font-size:13px}
+h2{font-size:20px;margin:0 0 12px;color:var(--navy)}
+.section{margin-top:18px}.muted{color:var(--muted);line-height:1.55}
+.demo{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
+.inputs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+label{font-size:12px;color:var(--muted);display:block;margin-bottom:5px}
+input{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;font-size:15px}
+button{background:var(--teal);color:white;border:0;border-radius:9px;padding:12px 18px;font-weight:700;cursor:pointer;margin-top:14px}
+button.secondary{background:#e8f1f1;color:var(--navy);margin-left:8px}
+.result{background:#edf7f6;border:1px solid #c9e5e2;border-radius:12px;padding:18px;display:flex;flex-direction:column;justify-content:center}
+.result .value{font-size:42px;font-weight:800;color:var(--teal)}
+.pill{display:inline-block;background:#fff1d6;color:#795514;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:700}
+.notice{border-left:4px solid #d39b37;background:#fff8e9;padding:13px 15px;border-radius:8px;color:#654d20;line-height:1.5}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:25px}
+@media(max-width:760px){.grid,.demo{grid-template-columns:1fr}.inputs{grid-template-columns:repeat(2,1fr)}h1{font-size:25px}}
+</style></head>
+<body>
+<header><div class="eyebrow">UNICORE • MACHINE LEARNING MODULE</div><h1>GPA Prediction | Interactive Demo</h1><p>Dataset exploration and transparent baseline calculator</p></header>
+<main>
+<div class="grid">
+<div class="card kpi"><strong>1,656</strong><span>Student records</span></div>
+<div class="card kpi"><strong>50</strong><span>Course-grade features across 8 semesters</span></div>
+<div class="card kpi"><strong>2.399</strong><span>Mean GPA in the supplied dataset</span></div>
+</div>
+<div class="section card">
+<h2>Try the baseline calculator</h2>
+<p class="muted">Enter course grades (0–4). The demo calculates their arithmetic mean so the audience can see how a simple baseline behaves.</p>
+<div class="demo">
+<div><div class="inputs" id="gradeInputs"></div><button onclick="calculate()">Calculate baseline</button><button class="secondary" onclick="resetGrades()">Reset</button></div>
+<div class="result"><span class="pill">DESCRIPTIVE BASELINE • NOT ML OUTPUT</span><div class="value" id="result">—</div><b id="label">Enter grades to begin</b><p class="muted" id="detail">The result is the mean of the values entered, not an official cumulative GPA or a trained-model prediction.</p></div>
+</div></div>
+<div class="section grid">
+<div class="card"><h2>Dataset profile</h2><p class="muted">GPA median: <b>2.485</b><br>GPA standard deviation: <b>0.510</b><br>Zero-valued course-grade cells: <b>3,118</b></p></div>
+<div class="card"><h2>Why zero values matter</h2><p class="muted">A zero may be an actual grade or an unavailable comparable observation. Its meaning is not confirmed, so the demo does not silently convert zeros into missing values.</p></div>
+<div class="card"><h2>Best current diagnostic</h2><p class="muted">After Semester 7, with zeros included: simple-average MAE <b>0.1697</b>, RMSE <b>0.3748</b>, R² <b>0.4588</b>.</p></div>
+</div>
+<div class="section notice"><b>Research limitation:</b> The supplied GPA formula and measurement time are not yet confirmed. Until those are validated and ML models are trained and evaluated, these figures must be described as baseline diagnostics, not final predictive performance.</div>
+</main>
+<footer>UniCore • GPA module • Educational demonstration using documented dataset summaries</footer>
+<script>
+const holder=document.getElementById('gradeInputs');
+for(let i=1;i<=9;i++){const wrap=document.createElement('div');wrap.innerHTML=`<label for="g${i}">Course grade ${i}</label><input id="g${i}" type="number" min="0" max="4" step="0.01" placeholder="0–4">`;holder.appendChild(wrap);}
+function calculate(){const vals=[...holder.querySelectorAll('input')].map(x=>x.value.trim()).filter(x=>x!=="").map(Number);if(!vals.length){document.getElementById('label').textContent='Add at least one grade';return;}if(vals.some(v=>!Number.isFinite(v)||v<0||v>4)){document.getElementById('label').textContent='Grades must be between 0 and 4';return;}const avg=vals.reduce((a,b)=>a+b,0)/vals.length;document.getElementById('result').textContent=avg.toFixed(3);document.getElementById('label').textContent=`Mean of ${vals.length} entered course grade${vals.length===1?'':'s'}`;document.getElementById('detail').textContent='Calculated as the sum of entered grades divided by the number of entered grades. No course-credit weighting or trained ML model is applied.';}
+function resetGrades(){holder.querySelectorAll('input').forEach(x=>x.value='');document.getElementById('result').textContent='—';document.getElementById('label').textContent='Enter grades to begin';document.getElementById('detail').textContent='The result is the mean of the values entered, not an official cumulative GPA or a trained-model prediction.';}
+</script></body></html>
