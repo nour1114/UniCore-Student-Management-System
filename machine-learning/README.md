@@ -1,33 +1,35 @@
 # UniCore Machine Learning Modules
 
-This directory contains the machine-learning work planned as an extension of the existing UniCore Student Management System. It does not replace or narrow the main UniCore project.
+This directory contains machine-learning work related to the UniCore Student Management System and course mini-projects.
 
-## Planned modules
+## Modules
 
-| Module | ML task | UniCore area | Status |
+| Module | ML task | Related area | Status |
 |---|---|---|---|
 | [GPA Prediction](gpa-prediction/README.md) | Regression | Academic Progress & Graduation Tracker | Planning |
-| [Tuition Payment Prediction](tuition-payment-prediction/README.md) | Classification | Tuition & Fees Management | Planning |
+| [Tuition Payment Prediction](tuition-payment-prediction/README.md) | Classification | Tuition & Fees Management | Existing scaffold |
+| [Academic Early Warning](academic-early-warning/README.md) | Binary classification | Student support / dropout risk research | Mini-project added |
+
+## Academic Early Warning
+
+The [Academic Early Warning mini-project](academic-early-warning/README.md) uses the UCI Predict Students' Dropout and Academic Success dataset. It compares a Dummy baseline with five classifiers, uses a stratified train/test split and preprocessing pipelines, and reports Dropout-focused metrics.
+
+This is an educational research prototype based on one Portuguese institution. It is not validated for use with UniCore or for individual student decisions. See the module README for dataset attribution, results, feature-timing caveats, and limitations.
 
 ## Shared workflow
 
 1. Define the prediction problem and the point in time when a prediction is made.
-2. Find and validate a suitable tabular dataset.
-3. Document its source, license, features, target, and limitations.
-4. Explore and clean the data.
-5. Prepare features and split the data without leakage.
-6. Train baseline and comparison models.
-7. Evaluate results with task-appropriate metrics.
-8. Document findings and, if required, prepare a prototype/API integration.
+2. Validate the dataset source, license, features, target, and limitations.
+3. Explore and preprocess the data.
+4. Split the data without leakage.
+5. Train a baseline and comparison models.
+6. Evaluate with task-appropriate metrics.
+7. Document findings and limitations before any prototype integration.
 
 ## Data and privacy rules
 
 - Do not commit confidential, personally identifiable, or real student/payment records.
-- Do not commit large raw datasets unless their license and repository policy explicitly allow it.
-- Keep dataset source links and download instructions in the relevant module documentation.
+- Only include public datasets when their license permits redistribution, and preserve attribution.
 - Clearly label synthetic or proxy datasets. Never describe them as real university records.
-- Avoid target leakage: only use information that would be available at the intended prediction time.
-
-## Current status
-
-Both modules are planning scaffolds. Dataset selection, target definitions, and implementation will be finalized after reviewing the course requirements and validating the available data.
+- Avoid target leakage: only use information available at the intended prediction time.
+- Do not use experimental predictions to penalize students or make automatic high-stakes decisions.
