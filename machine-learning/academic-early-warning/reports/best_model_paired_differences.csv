@@ -1,0 +1,5 @@
+Best (highest recall),Compared with,Recall diff (mean),Recall diff 95% CI,F1 diff (mean),F1 diff 95% CI,Precision diff (mean),Precision diff 95% CI
+Logistic Regression,Support Vector Machine,0.018035,"[-0.026, +0.059]",-0.018294,"[-0.050, +0.014]",-0.046512,"[-0.081, -0.015]"
+Logistic Regression,Random Forest,0.04595,"[+0.000, +0.094]",-0.013023,"[-0.049, +0.026]",-0.062085,"[-0.105, -0.021]"
+Logistic Regression,Decision Tree,0.066895,"[+0.018, +0.119]",0.030753,"[-0.010, +0.072]",0.002508,"[-0.042, +0.048]"
+Logistic Regression,K-Nearest Neighbors,0.351316,"[+0.292, +0.410]",0.176054,"[+0.117, +0.236]",-0.090745,"[-0.158, -0.026]"
