@@ -1,0 +1,7 @@
+Model,Features,Accuracy,Precision,Recall,F1,ROC-AUC,TN,FP,FN,TP
+Support Vector Machine,without Debtor / Tuition fees up to date,0.715254,0.542553,0.71831,0.618182,0.78145,429,172,80,204
+Logistic Regression,without Debtor / Tuition fees up to date,0.698305,0.521964,0.711268,0.602086,0.784784,416,185,82,202
+Decision Tree,without Debtor / Tuition fees up to date,0.666667,0.485411,0.644366,0.553707,0.703968,407,194,101,183
+Random Forest,without Debtor / Tuition fees up to date,0.710734,0.542683,0.626761,0.581699,0.772931,451,150,106,178
+K-Nearest Neighbors,without Debtor / Tuition fees up to date,0.706215,0.56383,0.373239,0.449153,0.690153,519,82,178,106
+Dummy (most frequent),without Debtor / Tuition fees up to date,0.679096,0.0,0.0,0.0,0.5,601,0,284,0
