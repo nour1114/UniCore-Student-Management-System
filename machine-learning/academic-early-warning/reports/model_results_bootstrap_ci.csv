@@ -1,0 +1,7 @@
+Model,Precision 95% CI low,Precision 95% CI high,Recall 95% CI low,Recall 95% CI high,F1 95% CI low,F1 95% CI high
+Logistic Regression,0.550898,0.655601,0.665417,0.767365,0.608546,0.697762
+Support Vector Machine,0.5974,0.699678,0.647237,0.75269,0.631928,0.715974
+Random Forest,0.610701,0.718444,0.614846,0.731959,0.622262,0.713287
+Decision Tree,0.545991,0.651729,0.59374,0.70742,0.57663,0.667717
+K-Nearest Neighbors,0.624018,0.761314,0.310845,0.418128,0.421569,0.532158
+Dummy (most frequent),0.0,0.0,0.0,0.0,0.0,0.0
