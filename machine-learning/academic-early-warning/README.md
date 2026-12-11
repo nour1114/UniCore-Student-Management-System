@@ -21,10 +21,8 @@ reports/
   best_model_paired_differences.csv         paired bootstrap differences
   sensitivity_without_financial_status.csv  robustness check without financial fields
   run_info.json                             library versions, split sizes, seed
-  fig_01_original_outcome_distribution.png
-  fig_02_model_metric_comparison.png
-  fig_03_confusion_matrices.png
-  fig_04_roc_curves.png
+
+The notebook also generates four plots in `reports/` when run; these figures are reproducible outputs rather than separately committed files.
 ```
 
 ## Important methodology
