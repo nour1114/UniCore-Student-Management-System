@@ -1,7 +1,12 @@
+from concurrent.futures import ThreadPoolExecutor
+from threading import Barrier
 from unittest.mock import patch
 
+from django.conf import settings
 from django.db import DatabaseError
-from django.test import TestCase
+from django.db import close_old_connections, connections
+from django.test import TestCase, TransactionTestCase
+from django.test.utils import skipUnless
 
 from enrollment.models import Course, Enrollment, Student
 from enrollment.services import (
@@ -91,3 +96,75 @@ class EnrollmentServiceTests(TestCase):
         self.course.refresh_from_db()
         self.assertEqual(self.course.seats_remaining, 2)
         self.assertEqual(Enrollment.objects.count(), 0)
+
+
+@skipUnless(
+    "postgresql" in settings.DATABASES["default"]["ENGINE"],
+    "Concurrent enrollment integration tests require PostgreSQL.",
+)
+class EnrollmentPostgreSQLConcurrencyTests(TransactionTestCase):
+    concurrency = 8
+
+    def setUp(self):
+        self.course = Course.objects.create(
+            code="CS301",
+            title="Concurrent Systems",
+            department="Computer Science",
+            instructor="Test Instructor",
+            seat_capacity=self.concurrency,
+            seats_remaining=1,
+        )
+        self.students = [
+            Student.objects.create(
+                student_number=f"RACE-{number:04}",
+                display_name=f"Race Student {number}",
+                completed_courses=[],
+            )
+            for number in range(self.concurrency)
+        ]
+
+    def enroll_simultaneously(self, student_ids):
+        start_together = Barrier(len(student_ids))
+
+        def attempt_enrollment(student_id):
+            close_old_connections()
+            try:
+                start_together.wait(timeout=15)
+                try:
+                    enroll_student(student_id, self.course.pk)
+                    return "enrolled"
+                except (AlreadyEnrolled, CourseFull) as error:
+                    return type(error).__name__
+            finally:
+                connections["default"].close()
+
+        with ThreadPoolExecutor(max_workers=len(student_ids)) as executor:
+            return list(executor.map(attempt_enrollment, student_ids))
+
+    def test_only_one_simultaneous_student_gets_the_final_seat(self):
+        results = self.enroll_simultaneously(
+            [student.pk for student in self.students]
+        )
+
+        self.assertEqual(results.count("enrolled"), 1)
+        self.assertEqual(results.count("CourseFull"), self.concurrency - 1)
+        self.course.refresh_from_db()
+        self.assertEqual(self.course.seats_remaining, 0)
+        self.assertGreaterEqual(self.course.seats_remaining, 0)
+        self.assertEqual(Enrollment.objects.filter(course=self.course).count(), 1)
+
+    def test_simultaneous_duplicate_requests_consume_only_one_seat(self):
+        self.course.seats_remaining = 2
+        self.course.save(update_fields=["seats_remaining"])
+        student_id = self.students[0].pk
+
+        results = self.enroll_simultaneously([student_id] * self.concurrency)
+
+        self.assertEqual(results.count("enrolled"), 1)
+        self.assertEqual(
+            results.count("AlreadyEnrolled"), self.concurrency - 1
+        )
+        self.course.refresh_from_db()
+        self.assertEqual(self.course.seats_remaining, 1)
+        self.assertGreaterEqual(self.course.seats_remaining, 0)
+        self.assertEqual(Enrollment.objects.filter(course=self.course).count(), 1)
