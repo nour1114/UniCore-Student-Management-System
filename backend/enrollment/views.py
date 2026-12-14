@@ -1,9 +1,16 @@
+import json
 import logging
 
+from django.contrib.auth import authenticate, login, logout
 from django.db import DatabaseError, connection
+from django.http import JsonResponse
+from django.middleware.csrf import get_token
 from django.shortcuts import render
+from django.views.decorators.csrf import csrf_protect, ensure_csrf_cookie
+from django.views.decorators.http import require_GET, require_POST
 from rest_framework import serializers, status
-from rest_framework.decorators import api_view
+from rest_framework.decorators import api_view, permission_classes
+from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 
 from .models import Course, Enrollment, Student
@@ -11,59 +18,101 @@ from .services import EnrollmentError, enroll_student
 
 
 logger = logging.getLogger(__name__)
-DEMO_STUDENT_NUMBER = "DEMO-1001"
 
 
 def home(request):
     return render(request, "index.html")
 
 
-def _student_from_param(raw_student_id):
-    if not raw_student_id:
-        return None, Response(
-            {"code": "student_id_required", "detail": "A student_id is required."},
-            status=status.HTTP_400_BAD_REQUEST,
-        )
+def _student_for_user(user):
     try:
-        return Student.objects.get(pk=int(raw_student_id)), None
-    except (TypeError, ValueError):
-        return None, Response(
-            {"code": "invalid_student_id", "detail": "student_id must be an integer."},
-            status=status.HTTP_400_BAD_REQUEST,
-        )
+        return user.student_profile
     except Student.DoesNotExist:
-        return None, Response(
-            {"code": "student_not_found", "detail": "Student was not found."},
-            status=status.HTTP_404_NOT_FOUND,
-        )
+        return None
 
 
-@api_view(["GET"])
-def demo_student(request):
-    try:
-        student = Student.objects.get(student_number=DEMO_STUDENT_NUMBER)
-    except Student.DoesNotExist:
-        return Response(
-            {
-                "code": "demo_data_missing",
-                "detail": "Run the seed_demo command to load the demo student.",
-            },
-            status=status.HTTP_503_SERVICE_UNAVAILABLE,
+@require_GET
+@ensure_csrf_cookie
+def csrf_token(request):
+    return JsonResponse({"csrfToken": get_token(request)})
+
+
+@require_GET
+def auth_session(request):
+    if not request.user.is_authenticated:
+        return JsonResponse({"authenticated": False})
+    student = _student_for_user(request.user)
+    if student is None:
+        return JsonResponse(
+            {"code": "student_account_required", "detail": "This account is not linked to a student."},
+            status=403,
         )
-    return Response(
+    return JsonResponse(
         {
-            "id": student.pk,
-            "student_number": student.student_number,
-            "display_name": student.display_name,
+            "authenticated": True,
+            "student": {
+                "display_name": student.display_name,
+                "student_number": student.student_number,
+            },
         }
     )
 
 
+@csrf_protect
+@require_POST
+def sign_in(request):
+    try:
+        credentials = json.loads(request.body or "{}")
+    except (json.JSONDecodeError, UnicodeDecodeError):
+        return JsonResponse(
+            {"detail": "Enter a valid username and password."}, status=400
+        )
+    if not isinstance(credentials, dict):
+        return JsonResponse(
+            {"detail": "Enter a valid username and password."}, status=400
+        )
+    username = credentials.get("username")
+    password = credentials.get("password")
+    if not isinstance(username, str) or not isinstance(password, str):
+        return JsonResponse(
+            {"detail": "Enter your student username and password."}, status=400
+        )
+    user = authenticate(request, username=username, password=password)
+    if user is None or not Student.objects.filter(user=user).exists():
+        return JsonResponse(
+            {"detail": "The username or password was not recognized."}, status=401
+        )
+    login(request, user)
+    student = _student_for_user(user)
+    return JsonResponse(
+        {
+            "authenticated": True,
+            "student": {
+                "display_name": student.display_name,
+                "student_number": student.student_number,
+            },
+        }
+    )
+
+
+@csrf_protect
+@require_POST
+def sign_out(request):
+    if not request.user.is_authenticated:
+        return JsonResponse({"detail": "Sign in is required."}, status=401)
+    logout(request)
+    return JsonResponse({"authenticated": False})
+
+
 @api_view(["GET"])
+@permission_classes([IsAuthenticated])
 def course_list(request):
-    student, error = _student_from_param(request.query_params.get("student_id"))
-    if error:
-        return error
+    student = _student_for_user(request.user)
+    if student is None:
+        return Response(
+            {"code": "student_account_required", "detail": "This account is not linked to a student."},
+            status=status.HTTP_403_FORBIDDEN,
+        )
 
     enrolled_ids = set(
         Enrollment.objects.filter(student=student).values_list("course_id", flat=True)
@@ -111,10 +160,14 @@ def course_list(request):
 
 
 @api_view(["GET"])
+@permission_classes([IsAuthenticated])
 def schedule(request):
-    student, error = _student_from_param(request.query_params.get("student_id"))
-    if error:
-        return error
+    student = _student_for_user(request.user)
+    if student is None:
+        return Response(
+            {"code": "student_account_required", "detail": "This account is not linked to a student."},
+            status=status.HTTP_403_FORBIDDEN,
+        )
 
     enrollments = (
         Enrollment.objects.filter(student=student)
@@ -139,17 +192,25 @@ def schedule(request):
 
 
 class EnrollmentRequestSerializer(serializers.Serializer):
-    student_id = serializers.IntegerField(min_value=1)
     course_id = serializers.IntegerField(min_value=1)
 
 
 @api_view(["POST"])
+@permission_classes([IsAuthenticated])
 def create_enrollment(request):
     serializer = EnrollmentRequestSerializer(data=request.data)
     serializer.is_valid(raise_exception=True)
+    student = _student_for_user(request.user)
+    if student is None:
+        return Response(
+            {"code": "student_account_required", "detail": "This account is not linked to a student."},
+            status=status.HTTP_403_FORBIDDEN,
+        )
 
     try:
-        enrollment, course = enroll_student(**serializer.validated_data)
+        enrollment, course = enroll_student(
+            student_id=student.pk, course_id=serializer.validated_data["course_id"]
+        )
     except EnrollmentError as exc:
         payload = {"code": exc.code, "detail": exc.detail}
         payload.update(exc.extra)

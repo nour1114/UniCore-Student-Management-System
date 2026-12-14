@@ -3,15 +3,26 @@ const courseList = document.querySelector("#course-list");
 const scheduleList = document.querySelector("#schedule-list");
 const feedback = document.querySelector("#feedback");
 const searchInput = document.querySelector("#course-search");
+const authScreen = document.querySelector("#auth-screen");
+const signInForm = document.querySelector("#sign-in-form");
+const authFeedback = document.querySelector("#auth-feedback");
+const signInButton = document.querySelector("#sign-in-button");
+const appShell = document.querySelector(".app-shell");
 
 let student = null;
 let courses = [];
 let schedule = [];
+let csrfToken = "";
 
 async function api(path, options = {}) {
+  const method = (options.method || "GET").toUpperCase();
+  const headers = { "Content-Type": "application/json", ...(options.headers || {}) };
+  if (!["GET", "HEAD", "OPTIONS", "TRACE"].includes(method) && csrfToken) {
+    headers["X-CSRFToken"] = csrfToken;
+  }
   const response = await fetch(path, {
-    headers: { "Content-Type": "application/json", ...(options.headers || {}) },
     ...options,
+    headers,
   });
   const payload = await response.json();
   if (!response.ok) {
@@ -22,6 +33,11 @@ async function api(path, options = {}) {
   return payload;
 }
 
+async function updateCsrfToken() {
+  const result = await api("/api/auth/csrf/");
+  csrfToken = result.csrfToken;
+}
+
 function showFeedback(message, kind = "info") {
   feedback.textContent = message;
   feedback.className = `feedback ${kind}`;
@@ -30,6 +46,21 @@ function showFeedback(message, kind = "info") {
 
 function setText(selector, value) {
   document.querySelector(selector).textContent = value;
+}
+
+function showSignIn(message = "") {
+  appShell.hidden = true;
+  authScreen.hidden = false;
+  authFeedback.textContent = message;
+  authFeedback.hidden = !message;
+}
+
+function showPortal(profile) {
+  student = profile;
+  setText("#student-name", profile.display_name);
+  setText("#student-number", profile.student_number);
+  authScreen.hidden = true;
+  appShell.hidden = false;
 }
 
 function createElement(tag, className, text) {
@@ -130,24 +161,23 @@ function renderCourses() {
 
 async function loadData() {
   try {
-    student = await api("/api/demo-student/");
-    setText("#student-name", student.display_name);
-    setText("#student-number", student.student_number);
+    await updateCsrfToken();
+    const session = await api("/api/auth/session/");
+    if (!session.authenticated) {
+      showSignIn();
+      return;
+    }
+    showPortal(session.student);
     await refreshData();
   } catch (error) {
-    showFeedback(error.message, "error");
-    courseList.replaceChildren(
-      createElement("p", "empty-state", "The demo data is not ready. Run the seed_demo command and reload."),
-    );
-    scheduleList.replaceChildren();
+    showSignIn(error.message);
   }
 }
 
 async function refreshData() {
-  const studentParam = encodeURIComponent(student.id);
   const [courseData, scheduleData] = await Promise.all([
-    api(`/api/courses/?student_id=${studentParam}`),
-    api(`/api/schedule/?student_id=${studentParam}`),
+    api("/api/courses/"),
+    api("/api/schedule/"),
   ]);
   courses = courseData.courses;
   schedule = scheduleData.courses;
@@ -161,7 +191,7 @@ async function submitEnrollment(course, button) {
   try {
     const result = await api("/api/enrollments/", {
       method: "POST",
-      body: JSON.stringify({ student_id: student.id, course_id: course.id }),
+      body: JSON.stringify({ course_id: course.id }),
     });
     showFeedback(`${result.course_code} enrollment confirmed. Your schedule is updated.`, "success");
     await refreshData();
@@ -179,4 +209,40 @@ async function submitEnrollment(course, button) {
 }
 
 searchInput.addEventListener("input", renderCourses);
+signInForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  signInButton.disabled = true;
+  authFeedback.hidden = true;
+  try {
+    await updateCsrfToken();
+    const form = new FormData(signInForm);
+    const session = await api("/api/auth/login/", {
+      method: "POST",
+      body: JSON.stringify({
+        username: form.get("username"),
+        password: form.get("password"),
+      }),
+    });
+    await updateCsrfToken();
+    signInForm.reset();
+    showPortal(session.student);
+    await refreshData();
+  } catch (error) {
+    authFeedback.textContent = error.message;
+    authFeedback.hidden = false;
+  } finally {
+    signInButton.disabled = false;
+  }
+});
+document.querySelector("#sign-out-button").addEventListener("click", async () => {
+  try {
+    await api("/api/auth/logout/", { method: "POST", body: "{}" });
+    student = null;
+    courses = [];
+    schedule = [];
+    showSignIn();
+  } catch (error) {
+    showFeedback(error.message, "error");
+  }
+});
 loadData();

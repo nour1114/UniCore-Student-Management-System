@@ -14,7 +14,25 @@
     <script src="{% static 'app.js' %}" defer></script>
   </head>
   <body>
-    <div class="app-shell">
+    <main id="auth-screen" class="auth-screen" hidden>
+      <section class="auth-card" aria-labelledby="sign-in-title">
+        <a class="brand auth-brand" href="/" aria-label="UniCore home">
+          <span class="brand-mark" aria-hidden="true">U</span><span>UniCore</span>
+        </a>
+        <p class="eyebrow">STUDENT PORTAL</p>
+        <h1 id="sign-in-title">Sign in to your account</h1>
+        <p class="auth-intro">Use the student account provided by your school to access your courses and schedule.</p>
+        <form id="sign-in-form">
+          <label for="username">Student username</label>
+          <input id="username" name="username" autocomplete="username" required>
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required>
+          <p id="auth-feedback" class="auth-feedback" role="alert" hidden></p>
+          <button id="sign-in-button" class="auth-submit" type="submit">Sign in</button>
+        </form>
+      </section>
+    </main>
+    <div class="app-shell" hidden>
       <aside class="sidebar" aria-label="Main navigation">
         <a class="brand" href="/" aria-label="UniCore home">
           <span class="brand-mark" aria-hidden="true">U</span>
@@ -29,7 +47,7 @@
         <div class="sidebar-footer">
           <span class="status-dot"></span>
           Demo environment
-          <p>Synthetic student and course data</p>
+          <p>Signed-in student account</p>
         </div>
       </aside>
 
@@ -42,6 +60,7 @@
           <div class="profile-chip">
             <span class="avatar" aria-hidden="true">AM</span>
             <span><strong id="student-name">Loading student…</strong><small id="student-number">Demo account</small></span>
+            <button id="sign-out-button" class="sign-out-button" type="button">Sign out</button>
           </div>
         </header>
 

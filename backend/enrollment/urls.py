@@ -4,7 +4,10 @@ from . import views
 
 
 urlpatterns = [
-    path("demo-student/", views.demo_student, name="demo-student"),
+    path("auth/csrf/", views.csrf_token, name="csrf-token"),
+    path("auth/session/", views.auth_session, name="auth-session"),
+    path("auth/login/", views.sign_in, name="sign-in"),
+    path("auth/logout/", views.sign_out, name="sign-out"),
     path("courses/", views.course_list, name="course-list"),
     path("schedule/", views.schedule, name="schedule"),
     path("enrollments/", views.create_enrollment, name="create-enrollment"),

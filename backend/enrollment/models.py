@@ -1,8 +1,16 @@
 from django.db import models
 from django.db.models import Q
+from django.conf import settings
 
 
 class Student(models.Model):
+    user = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="student_profile",
+    )
     student_number = models.CharField(max_length=24, unique=True)
     display_name = models.CharField(max_length=100)
     completed_courses = models.JSONField(default=list)
