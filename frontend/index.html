@@ -4,135 +4,658 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#12243a">
-    <title>Course Registration | UniCore</title>
+    <meta name="theme-color" content="#14263d">
+    <title>UniCore | Student Management System</title>
     <link rel="icon" type="image/svg+xml" href="{% static 'favicon.svg' %}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'app.css' %}">
     <script src="{% static 'app.js' %}" defer></script>
   </head>
   <body>
+    <!-- Page 1: Sign In -->
     <main id="auth-screen" class="auth-screen" hidden>
-      <section class="auth-card" aria-labelledby="sign-in-title">
-        <a class="brand auth-brand" href="/" aria-label="UniCore home">
-          <span class="brand-mark" aria-hidden="true">U</span><span>UniCore</span>
-        </a>
-        <p class="eyebrow">STUDENT PORTAL</p>
-        <h1 id="sign-in-title">Sign in to your account</h1>
-        <p class="auth-intro">Use the student account provided by your school to access your courses and schedule.</p>
-        <form id="sign-in-form">
-          <label for="username">Student username</label>
-          <input id="username" name="username" autocomplete="username" required>
-          <label for="password">Password</label>
-          <input id="password" name="password" type="password" autocomplete="current-password" required>
-          <p id="auth-feedback" class="auth-feedback" role="alert" hidden></p>
-          <button id="sign-in-button" class="auth-submit" type="submit">Sign in</button>
-          <button id="demo-sign-in-button" class="auth-demo-button" type="button" hidden>Continue as demo student (Alex Morgan)</button>
-        </form>
-      </section>
+      <div class="auth-layout">
+        <section class="auth-hero">
+          <a class="brand auth-hero-brand" href="#student-dashboard" aria-label="UniCore home">
+            <span class="brand-mark" aria-hidden="true">U</span>
+            <span>UniCore</span>
+          </a>
+          <p class="welcome-kicker">UNIVERSITY OPERATIONS PLATFORM</p>
+          <h1>One Platform. Every Academic Need.</h1>
+          <p class="auth-hero-copy">
+            Unified academic operations for students, instructors, and university administration.
+            Access real-time degree audits, course registration, tuition management, and institutional reporting.
+          </p>
+          <div class="auth-hero-stats">
+            <div><strong>7</strong><span>Connected Portals</span></div>
+            <div><strong>3</strong><span>Role Workspaces</span></div>
+            <div><strong>Live</strong><span>Django REST API</span></div>
+          </div>
+        </section>
+
+        <section class="auth-card" aria-labelledby="sign-in-title">
+          <p class="eyebrow">PORTAL ACCESS</p>
+          <h2 id="sign-in-title">Welcome Back</h2>
+          <p class="auth-intro">Select your role and sign in with your university account.</p>
+
+          <div class="role-tabs" role="tablist" aria-label="Select your role">
+            <button type="button" class="role-tab active" data-login-role="student">Student</button>
+            <button type="button" class="role-tab" data-login-role="instructor">Instructor</button>
+            <button type="button" class="role-tab" data-login-role="admin">Administrator</button>
+          </div>
+
+          <form id="sign-in-form">
+            <label for="username">University ID or Username</label>
+            <input id="username" name="username" placeholder="e.g., alex, sarah, or admin" autocomplete="username" required>
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" placeholder="Enter your portal password" autocomplete="current-password" required>
+            <p id="auth-feedback" class="auth-feedback" role="alert" hidden></p>
+            <button id="sign-in-button" class="auth-submit" type="submit">Sign In</button>
+          </form>
+
+          <div id="demo-quick-login" class="demo-quick-box" hidden>
+            <p class="eyebrow">QUICK DEMO ACCESS</p>
+            <div class="demo-quick-buttons">
+              <button type="button" class="auth-demo-button" data-demo-role="student">Student (Alex)</button>
+              <button type="button" class="auth-demo-button" data-demo-role="instructor">Instructor (Dr. Sarah)</button>
+              <button type="button" class="auth-demo-button" data-demo-role="admin">Admin (Dr. Hany)</button>
+            </div>
+            <small class="demo-hint">Demo credentials: alex / sarah / admin — password: demo1234</small>
+          </div>
+        </section>
+      </div>
     </main>
+
+    <!-- Main Portal Shell (Pages 2–7) -->
     <div class="app-shell" hidden>
       <aside class="sidebar" aria-label="Main navigation">
-        <a class="brand" href="/" aria-label="UniCore home">
+        <a class="brand" href="#student-dashboard" aria-label="UniCore home">
           <span class="brand-mark" aria-hidden="true">U</span>
           <span>UniCore</span>
         </a>
+        <p class="sidebar-tagline">One Platform. Every Academic Need</p>
+
         <p class="sidebar-caption">STUDENT PORTAL</p>
-        <nav class="nav-list">
-          <a class="nav-link" href="#overview"><span class="nav-icon" aria-hidden="true">⌂</span>Overview</a>
-          <a class="nav-link active" href="#catalog" aria-current="page"><span class="nav-icon" aria-hidden="true">▤</span>Course registration</a>
-          <a class="nav-link" href="#schedule"><span class="nav-icon" aria-hidden="true">▦</span>My schedule</a>
+        <nav class="nav-list" aria-label="Student pages">
+          <a class="nav-link" href="#student-dashboard" data-page="student-dashboard"><span class="nav-icon" aria-hidden="true">⌂</span>Student Dashboard</a>
+          <a class="nav-link" href="#course-registration" data-page="course-registration"><span class="nav-icon" aria-hidden="true">▤</span>Course Registration</a>
+          <a class="nav-link" href="#tuition-and-fees" data-page="tuition-and-fees"><span class="nav-icon" aria-hidden="true">$</span>Tuition &amp; Fees</a>
+          <a class="nav-link" href="#academic-progress" data-page="academic-progress"><span class="nav-icon" aria-hidden="true">✓</span>Graduation Tracker</a>
         </nav>
+
+        <p class="sidebar-caption">FACULTY &amp; ADMIN</p>
+        <nav class="nav-list" aria-label="Staff pages">
+          <a class="nav-link" href="#instructor-dashboard" data-page="instructor-dashboard"><span class="nav-icon" aria-hidden="true">✎</span>Instructor Dashboard</a>
+          <a class="nav-link" href="#admin-portal" data-page="admin-portal"><span class="nav-icon" aria-hidden="true">⚙</span>Admin &amp; Faculty Portal</a>
+          <a class="nav-link" href="#sign-in" data-page="sign-in"><span class="nav-icon" aria-hidden="true">→</span>Sign In Screen</a>
+        </nav>
+
         <div class="sidebar-footer">
-          <span class="status-dot"></span>
-          Demo environment
-          <p>Signed-in student account</p>
+          <div class="demo-role-switcher" id="demo-role-switcher" hidden>
+            <span class="switcher-label">Switch Role (Demo)</span>
+            <div class="switcher-pills">
+              <button type="button" class="role-pill" data-switch-role="student">Student</button>
+              <button type="button" class="role-pill" data-switch-role="instructor">Instructor</button>
+              <button type="button" class="role-pill" data-switch-role="admin">Admin</button>
+            </div>
+          </div>
+          <div class="sidebar-status">
+            <span class="status-dot"></span>
+            <span id="sidebar-env-label">Spring 2027 · Demo</span>
+          </div>
         </div>
       </aside>
 
       <main class="main-content">
         <header class="topbar">
           <div>
-            <p class="eyebrow">STUDENT SERVICES <span>/</span> REGISTRATION</p>
-            <h1>Course registration</h1>
+            <p class="eyebrow" id="page-eyebrow">UNICORE PORTAL <span>/</span> STUDENT</p>
+            <h1 id="page-title">Student Dashboard</h1>
           </div>
           <div class="profile-chip">
-            <span class="avatar" aria-hidden="true">AM</span>
-            <span><strong id="student-name">Loading student…</strong><small id="student-number">Demo account</small></span>
+            <span class="avatar" id="profile-avatar" aria-hidden="true">AM</span>
+            <span>
+              <strong id="student-name">Loading…</strong>
+              <small id="student-number">Demo account</small>
+            </span>
             <button id="sign-out-button" class="sign-out-button" type="button">Sign out</button>
           </div>
         </header>
 
         <div class="content-wrap">
-          <section class="welcome-card" id="overview" aria-labelledby="welcome-title">
-            <div>
-              <p class="welcome-kicker">SPRING 2027 REGISTRATION</p>
-              <h2 id="welcome-title">Build your next semester.</h2>
-              <p>Choose an eligible course to add it to your schedule. Seats update as soon as enrollment is confirmed.</p>
-            </div>
-            <div class="welcome-art" aria-hidden="true">
-              <span class="art-ring ring-one"></span>
-              <span class="art-ring ring-two"></span>
-              <span class="art-square"></span>
-              <span class="art-label">UC-07</span>
-            </div>
-          </section>
-
-          <section class="summary-grid" aria-label="Registration summary">
-            <article class="summary-card">
-              <span class="summary-icon teal" aria-hidden="true">▤</span>
-              <div><p>Available courses</p><strong id="available-count">—</strong></div>
-            </article>
-            <article class="summary-card">
-              <span class="summary-icon blue" aria-hidden="true">▦</span>
-              <div><p>Courses on schedule</p><strong id="schedule-count">—</strong></div>
-            </article>
-            <article class="summary-card">
-              <span class="summary-icon amber" aria-hidden="true">◷</span>
-              <div><p>Credits registered</p><strong id="credit-count">—</strong></div>
-            </article>
-          </section>
-
           <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
 
-          <div class="workspace-grid">
-            <section class="panel catalog-panel" id="catalog" aria-labelledby="catalog-title">
-              <div class="panel-heading">
-                <div>
-                  <p class="eyebrow">COURSE CATALOG</p>
-                  <h2 id="catalog-title">Find a course</h2>
-                </div>
-                <label class="search-box">
-                  <span aria-hidden="true">⌕</span>
-                  <span class="visually-hidden">Search courses</span>
-                  <input id="course-search" type="search" placeholder="Search courses" autocomplete="off">
-                </label>
+          <!-- Page 2: Student Dashboard -->
+          <section class="portal-page" data-page-view="student-dashboard" hidden>
+            <section class="welcome-card">
+              <div>
+                <p class="welcome-kicker">SPRING 2027 · B.S. COMPUTER SCIENCE</p>
+                <h2 id="dash-welcome-title">Welcome back, Alex.</h2>
+                <p>Here is what is happening with your classes, tuition balance, and graduation progress today.</p>
               </div>
-              <div id="course-list" class="course-list" aria-live="polite">
-                <p class="loading-state">Loading course catalog…</p>
+              <div class="hero-actions">
+                <button type="button" class="primary-btn" data-nav="course-registration">Register Courses</button>
+                <button type="button" class="ghost-btn-light" data-nav="tuition-and-fees">Pay Now</button>
               </div>
             </section>
 
-            <aside class="panel schedule-panel" id="schedule" aria-labelledby="schedule-title">
-              <div class="panel-heading">
-                <div>
-                  <p class="eyebrow">YOUR ENROLLMENTS</p>
-                  <h2 id="schedule-title">My schedule</h2>
+            <section class="summary-grid summary-grid-4">
+              <article class="summary-card">
+                <span class="summary-icon teal" aria-hidden="true">★</span>
+                <div><p>Cumulative GPA</p><strong id="dash-gpa">—</strong></div>
+              </article>
+              <article class="summary-card">
+                <span class="summary-icon blue" aria-hidden="true">▤</span>
+                <div><p>Enrolled Courses</p><strong id="dash-enrolled-count">—</strong></div>
+              </article>
+              <article class="summary-card">
+                <span class="summary-icon amber" aria-hidden="true">$</span>
+                <div><p>Tuition Balance Due</p><strong id="dash-balance">—</strong></div>
+              </article>
+              <article class="summary-card">
+                <span class="summary-icon teal" aria-hidden="true">✓</span>
+                <div><p>Degree Completion</p><strong id="dash-completion">—</strong></div>
+              </article>
+            </section>
+
+            <div class="workspace-grid">
+              <div class="stack-col">
+                <section class="panel">
+                  <div class="panel-heading">
+                    <div>
+                      <p class="eyebrow">TODAY'S CLASSES</p>
+                      <h2>Today's Class Schedule</h2>
+                    </div>
+                    <button type="button" class="outline-btn" data-nav="course-registration">Add / Drop</button>
+                  </div>
+                  <div id="dash-schedule-list" class="card-stack"></div>
+                </section>
+
+                <section class="panel">
+                  <div class="panel-heading">
+                    <div>
+                      <p class="eyebrow">ACTIVE TERM</p>
+                      <h2>Current Enrolled Courses</h2>
+                    </div>
+                    <span class="term-pill">Spring 2027</span>
+                  </div>
+                  <div class="table-wrap">
+                    <table class="data-table">
+                      <thead>
+                        <tr>
+                          <th>Course</th>
+                          <th>Instructor</th>
+                          <th>Credits</th>
+                          <th>Attendance</th>
+                          <th>Grade</th>
+                        </tr>
+                      </thead>
+                      <tbody id="dash-courses-body"></tbody>
+                    </table>
+                  </div>
+                </section>
+              </div>
+
+              <aside class="stack-col">
+                <section class="panel">
+                  <div class="panel-heading">
+                    <div>
+                      <p class="eyebrow">PROGRESS</p>
+                      <h2>Degree Completion</h2>
+                    </div>
+                    <button type="button" class="outline-btn" data-nav="academic-progress">Full Audit</button>
+                  </div>
+                  <p class="muted-copy" id="dash-progress-label">84 of 120 credits completed</p>
+                  <div class="progress-track"><div class="progress-fill" id="dash-progress-bar" style="width: 0%"></div></div>
+                  <p class="muted-copy small-top" id="dash-advisor">Advisor: —</p>
+                </section>
+
+                <section class="panel">
+                  <div class="panel-heading">
+                    <div>
+                      <p class="eyebrow">NOTIFICATIONS</p>
+                      <h2>Alerts &amp; Deadlines</h2>
+                    </div>
+                  </div>
+                  <div id="dash-alerts-list" class="card-stack"></div>
+                </section>
+              </aside>
+            </div>
+          </section>
+
+          <!-- Page 3: Online Course Registration (UC-07) -->
+          <section class="portal-page" data-page-view="course-registration" hidden>
+            <section class="welcome-card" id="overview">
+              <div>
+                <p class="welcome-kicker">SPRING 2027 REGISTRATION</p>
+                <h2>Course Registration &amp; Enrollment Hub</h2>
+                <p>Choose an eligible course to add it to your schedule. Prerequisites and seat counts are validated atomically on the server.</p>
+              </div>
+              <div class="welcome-art" aria-hidden="true">
+                <span class="art-ring ring-one"></span>
+                <span class="art-ring ring-two"></span>
+                <span class="art-square"></span>
+                <span class="art-label">UC-07</span>
+              </div>
+            </section>
+
+            <section class="summary-grid">
+              <article class="summary-card">
+                <span class="summary-icon teal" aria-hidden="true">▤</span>
+                <div><p>Available courses</p><strong id="available-count">—</strong></div>
+              </article>
+              <article class="summary-card">
+                <span class="summary-icon blue" aria-hidden="true">▦</span>
+                <div><p>Courses on schedule</p><strong id="schedule-count">—</strong></div>
+              </article>
+              <article class="summary-card">
+                <span class="summary-icon amber" aria-hidden="true">◷</span>
+                <div><p>Credits registered</p><strong id="credit-count">—</strong></div>
+              </article>
+            </section>
+
+            <div class="workspace-grid">
+              <section class="panel catalog-panel" id="catalog">
+                <div class="panel-heading">
+                  <div>
+                    <p class="eyebrow">COURSE CATALOG</p>
+                    <h2>Find a course</h2>
+                  </div>
+                  <label class="search-box">
+                    <span aria-hidden="true">⌕</span>
+                    <span class="visually-hidden">Search courses</span>
+                    <input id="course-search" type="search" placeholder="Search code, title, instructor..." autocomplete="off">
+                  </label>
                 </div>
-                <span class="term-pill">Spring 2027</span>
+                <div class="filter-bar">
+                  <div class="chip-row" id="course-category-chips">
+                    <button type="button" class="filter-chip active" data-category="All">All Sections</button>
+                    <button type="button" class="filter-chip" data-category="Major Core">Major Core</button>
+                    <button type="button" class="filter-chip" data-category="Electives">Electives</button>
+                    <button type="button" class="filter-chip" data-category="Gen Ed">Gen Ed</button>
+                  </div>
+                  <label class="checkbox-toggle">
+                    <input type="checkbox" id="open-seats-only">
+                    <span>Open Seats Only</span>
+                  </label>
+                </div>
+                <div id="course-list" class="course-list" aria-live="polite">
+                  <p class="loading-state">Loading course catalog…</p>
+                </div>
+              </section>
+
+              <aside class="panel schedule-panel" id="schedule">
+                <div class="panel-heading">
+                  <div>
+                    <p class="eyebrow">YOUR ENROLLMENTS</p>
+                    <h2>My schedule</h2>
+                  </div>
+                  <span class="term-pill">Spring 2027</span>
+                </div>
+                <div id="schedule-list" class="schedule-list">
+                  <p class="loading-state">Loading schedule…</p>
+                </div>
+                <div class="schedule-note">
+                  <span aria-hidden="true">i</span>
+                  <p>Enrollment is confirmed only after the server validates eligibility and reserves a seat.</p>
+                </div>
+              </aside>
+            </div>
+          </section>
+
+          <!-- Page 4: Tuition & Fees -->
+          <section class="portal-page" data-page-view="tuition-and-fees" hidden>
+            <section class="summary-grid">
+              <article class="summary-card">
+                <span class="summary-icon blue" aria-hidden="true">$</span>
+                <div><p>Total Billed</p><strong id="tuition-billed">—</strong></div>
+              </article>
+              <article class="summary-card">
+                <span class="summary-icon teal" aria-hidden="true">✓</span>
+                <div><p>Total Paid</p><strong id="tuition-paid">—</strong></div>
+              </article>
+              <article class="summary-card">
+                <span class="summary-icon amber" aria-hidden="true">!</span>
+                <div><p>Remaining Balance</p><strong id="tuition-balance">—</strong></div>
+              </article>
+            </section>
+
+            <div class="workspace-grid">
+              <div class="stack-col">
+                <section class="panel">
+                  <div class="panel-heading">
+                    <div>
+                      <p class="eyebrow">STATEMENT</p>
+                      <h2>Itemized Assessment Details</h2>
+                    </div>
+                    <div class="chip-row" id="tuition-term-chips">
+                      <button type="button" class="filter-chip active" data-tuition-term="All">All Terms</button>
+                      <button type="button" class="filter-chip" data-tuition-term="Spring 2027">Spring 2027</button>
+                      <button type="button" class="filter-chip" data-tuition-term="Fall 2026">Fall 2026</button>
+                    </div>
+                  </div>
+                  <div class="table-wrap">
+                    <table class="data-table">
+                      <thead>
+                        <tr><th>Term</th><th>Description</th><th class="num-col">Amount</th></tr>
+                      </thead>
+                      <tbody id="tuition-charges-body"></tbody>
+                    </table>
+                  </div>
+                </section>
+
+                <section class="panel">
+                  <div class="panel-heading">
+                    <div>
+                      <p class="eyebrow">TRANSACTIONS</p>
+                      <h2>Payment History &amp; Receipts</h2>
+                    </div>
+                  </div>
+                  <div class="table-wrap">
+                    <table class="data-table">
+                      <thead>
+                        <tr><th>Reference</th><th>Term</th><th>Method</th><th>Date</th><th class="num-col">Amount</th></tr>
+                      </thead>
+                      <tbody id="tuition-payments-body"></tbody>
+                    </table>
+                  </div>
+                </section>
               </div>
-              <div id="schedule-list" class="schedule-list">
-                <p class="loading-state">Loading schedule…</p>
+
+              <aside class="stack-col">
+                <section class="panel">
+                  <div class="panel-heading">
+                    <div>
+                      <p class="eyebrow">SIMULATED DEMO PAYMENT</p>
+                      <h2>Make a Payment</h2>
+                    </div>
+                  </div>
+                  <form id="tuition-pay-form" class="form-stack">
+                    <label for="payment-method">Payment Method</label>
+                    <select id="payment-method" name="method">
+                      <option value="Card">Card (Demo)</option>
+                      <option value="eCheck / ACH">eCheck / ACH (Demo)</option>
+                      <option value="Campus Pay">Campus Pay (Demo)</option>
+                    </select>
+                    <label for="payment-amount">Amount (USD)</label>
+                    <input id="payment-amount" name="amount" type="number" step="0.01" min="1" required>
+                    <button type="submit" class="primary-btn full-width" id="tuition-pay-btn">Record Demo Payment</button>
+                    <p class="muted-copy">Simulated for demonstration only — no real card or bank transaction is processed.</p>
+                  </form>
+                </section>
+
+                <section class="panel">
+                  <div class="panel-heading">
+                    <div>
+                      <p class="eyebrow">PAYMENT PLAN</p>
+                      <h2>3-Pay Installment Schedule</h2>
+                    </div>
+                  </div>
+                  <div id="tuition-installments-list" class="card-stack"></div>
+                </section>
+              </aside>
+            </div>
+          </section>
+
+          <!-- Page 5: Academic Progress & Graduation Tracker -->
+          <section class="portal-page" data-page-view="academic-progress" hidden>
+            <section class="summary-grid summary-grid-4">
+              <article class="summary-card">
+                <span class="summary-icon teal" aria-hidden="true">★</span>
+                <div><p>Cumulative GPA</p><strong id="prog-gpa">—</strong></div>
+              </article>
+              <article class="summary-card">
+                <span class="summary-icon blue" aria-hidden="true">✓</span>
+                <div><p>Credits Completed</p><strong id="prog-credits">—</strong></div>
+              </article>
+              <article class="summary-card">
+                <span class="summary-icon amber" aria-hidden="true">◷</span>
+                <div><p>In Progress</p><strong id="prog-in-progress">—</strong></div>
+              </article>
+              <article class="summary-card">
+                <span class="summary-icon teal" aria-hidden="true">🎓</span>
+                <div><p>Academic Standing</p><strong id="prog-standing">—</strong></div>
+              </article>
+            </section>
+
+            <div class="workspace-grid">
+              <div class="stack-col">
+                <section class="panel">
+                  <div class="panel-heading">
+                    <div>
+                      <p class="eyebrow">DEGREE AUDIT</p>
+                      <h2>Graduation Requirements Audit</h2>
+                    </div>
+                    <span class="term-pill" id="prog-pct-pill">0% Complete</span>
+                  </div>
+                  <div id="prog-categories-list" class="card-stack"></div>
+                </section>
+
+                <section class="panel">
+                  <div class="panel-heading">
+                    <div>
+                      <p class="eyebrow">TRANSCRIPT</p>
+                      <h2>Academic History &amp; Official Term Records</h2>
+                    </div>
+                    <label class="search-box">
+                      <span aria-hidden="true">⌕</span>
+                      <input id="progress-search" type="search" placeholder="Filter courses...">
+                    </label>
+                  </div>
+                  <div class="chip-row" id="progress-term-chips">
+                    <button type="button" class="filter-chip active" data-prog-term="All">All Semesters</button>
+                    <button type="button" class="filter-chip" data-prog-term="Fall 2026">Fall 2026</button>
+                    <button type="button" class="filter-chip" data-prog-term="Spring 2026">Spring 2026</button>
+                    <button type="button" class="filter-chip" data-prog-term="Fall 2025">Fall 2025</button>
+                  </div>
+                  <div class="table-wrap small-top">
+                    <table class="data-table">
+                      <thead>
+                        <tr><th>Term</th><th>Code</th><th>Course Title</th><th>Category</th><th>Credits</th><th>Grade</th></tr>
+                      </thead>
+                      <tbody id="prog-records-body"></tbody>
+                    </table>
+                  </div>
+                </section>
               </div>
-              <div class="schedule-note">
-                <span aria-hidden="true">i</span>
-                <p>Enrollment is confirmed only after the server validates eligibility and reserves a seat.</p>
+
+              <aside class="stack-col">
+                <section class="panel">
+                  <div class="panel-heading">
+                    <div>
+                      <p class="eyebrow">ACADEMIC ADVISING</p>
+                      <h2 id="prog-advisor-name">Dr. Amanda Wright</h2>
+                    </div>
+                  </div>
+                  <p class="muted-copy" id="prog-program-meta">B.S. Computer Science · Junior</p>
+                  <p class="muted-copy small-top">All departmental prerequisites verified. Eligible for Spring 2027 course registration.</p>
+                </section>
+
+                <section class="panel">
+                  <div class="panel-heading">
+                    <div>
+                      <p class="eyebrow">CURRENT TERM</p>
+                      <h2>In-Progress Courses</h2>
+                    </div>
+                  </div>
+                  <div id="prog-current-list" class="card-stack"></div>
+                </section>
+              </aside>
+            </div>
+          </section>
+
+          <!-- Page 6: Instructor Dashboard -->
+          <section class="portal-page" data-page-view="instructor-dashboard" hidden>
+            <section class="summary-grid summary-grid-4">
+              <article class="summary-card">
+                <span class="summary-icon blue" aria-hidden="true">▤</span>
+                <div><p>Assigned Courses</p><strong id="inst-courses-count">—</strong></div>
+              </article>
+              <article class="summary-card">
+                <span class="summary-icon teal" aria-hidden="true">☺</span>
+                <div><p>Enrolled Students</p><strong id="inst-students-count">—</strong></div>
+              </article>
+              <article class="summary-card">
+                <span class="summary-icon teal" aria-hidden="true">✓</span>
+                <div><p>Avg Attendance</p><strong id="inst-attendance-avg">—</strong></div>
+              </article>
+              <article class="summary-card">
+                <span class="summary-icon amber" aria-hidden="true">✎</span>
+                <div><p>Pending Grade Publish</p><strong id="inst-unpublished">—</strong></div>
+              </article>
+            </section>
+
+            <div class="workspace-grid">
+              <div class="stack-col">
+                <section class="panel">
+                  <div class="panel-heading">
+                    <div>
+                      <p class="eyebrow">TEACHING SCHEDULE</p>
+                      <h2>Today's Teaching Schedule</h2>
+                    </div>
+                  </div>
+                  <div id="inst-courses-list" class="card-stack"></div>
+                </section>
+
+                <section class="panel">
+                  <div class="panel-heading">
+                    <div>
+                      <p class="eyebrow">GRADEBOOK &amp; ATTENDANCE</p>
+                      <h2>Grade Entry &amp; Attendance Roster</h2>
+                    </div>
+                  </div>
+                  <div class="table-wrap">
+                    <table class="data-table">
+                      <thead>
+                        <tr>
+                          <th>Course</th>
+                          <th>Student</th>
+                          <th>Attendance %</th>
+                          <th>Score (0–100)</th>
+                          <th>Letter</th>
+                          <th>Action</th>
+                        </tr>
+                      </thead>
+                      <tbody id="inst-roster-body"></tbody>
+                    </table>
+                  </div>
+                </section>
               </div>
-            </aside>
-          </div>
-          <footer class="page-footer">UniCore student portal <span>•</span> Demonstration build using synthetic data</footer>
+
+              <aside class="stack-col">
+                <section class="panel">
+                  <div class="panel-heading">
+                    <div>
+                      <p class="eyebrow">COMMUNICATION</p>
+                      <h2>Post Announcement</h2>
+                    </div>
+                  </div>
+                  <form id="inst-announcement-form" class="form-stack">
+                    <label for="ann-course">Course</label>
+                    <select id="ann-course" name="course_id"></select>
+                    <label for="ann-title">Title</label>
+                    <input id="ann-title" name="title" placeholder="e.g., Midterm Review Session" required>
+                    <label for="ann-body">Message</label>
+                    <textarea id="ann-body" name="body" rows="3" placeholder="Share details with students..." required></textarea>
+                    <button type="submit" class="primary-btn full-width">Post Announcement</button>
+                  </form>
+                </section>
+
+                <section class="panel">
+                  <div class="panel-heading">
+                    <div>
+                      <p class="eyebrow">RECENT</p>
+                      <h2>Posted Announcements</h2>
+                    </div>
+                  </div>
+                  <div id="inst-announcements-list" class="card-stack"></div>
+                </section>
+              </aside>
+            </div>
+          </section>
+
+          <!-- Page 7: Administrator & Faculty Portal -->
+          <section class="portal-page" data-page-view="admin-portal" hidden>
+            <section class="summary-grid summary-grid-4">
+              <article class="summary-card">
+                <span class="summary-icon blue" aria-hidden="true">☺</span>
+                <div><p>Total Students</p><strong id="admin-students-count">—</strong></div>
+              </article>
+              <article class="summary-card">
+                <span class="summary-icon teal" aria-hidden="true">▤</span>
+                <div><p>Open Sections</p><strong id="admin-open-sections">—</strong></div>
+              </article>
+              <article class="summary-card">
+                <span class="summary-icon blue" aria-hidden="true">▦</span>
+                <div><p>Total Enrollments</p><strong id="admin-enrollments-count">—</strong></div>
+              </article>
+              <article class="summary-card">
+                <span class="summary-icon amber" aria-hidden="true">%</span>
+                <div><p>Seat Fill Rate</p><strong id="admin-fill-rate">—</strong></div>
+              </article>
+            </section>
+
+            <div class="stack-col">
+              <section class="panel">
+                <div class="panel-heading">
+                  <div>
+                    <p class="eyebrow">RECORDS MANAGEMENT</p>
+                    <h2>Student Records &amp; Verification Roster</h2>
+                  </div>
+                  <label class="search-box">
+                    <span aria-hidden="true">⌕</span>
+                    <input id="admin-student-search" type="search" placeholder="Search students...">
+                  </label>
+                </div>
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr><th>ID</th><th>Student Name</th><th>Program</th><th>Standing</th><th>GPA</th><th>Credits</th><th>Status</th></tr>
+                    </thead>
+                    <tbody id="admin-students-body"></tbody>
+                  </table>
+                </div>
+              </section>
+
+              <section class="panel">
+                <div class="panel-heading">
+                  <div>
+                    <p class="eyebrow">OPERATIONS</p>
+                    <h2>Course &amp; Instructor Allocation Matrix</h2>
+                  </div>
+                </div>
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr><th>Course</th><th>Department</th><th>Instructor</th><th>Seats</th><th>Registration</th><th>Action</th></tr>
+                    </thead>
+                    <tbody id="admin-courses-body"></tbody>
+                  </table>
+                </div>
+              </section>
+
+              <section class="panel">
+                <div class="panel-heading">
+                  <div>
+                    <p class="eyebrow">REGISTRAR VERIFICATION</p>
+                    <h2>Attendance &amp; Grade Entry Verification</h2>
+                  </div>
+                </div>
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr><th>Course</th><th>Student</th><th>Attendance</th><th>Grade</th><th>Status</th><th>Action</th></tr>
+                    </thead>
+                    <tbody id="admin-grades-body"></tbody>
+                  </table>
+                </div>
+              </section>
+            </div>
+          </section>
+
+          <footer class="page-footer">UniCore Student Management System <span>•</span> 7-Page Connected Prototype (Synthetic Data)</footer>
         </div>
       </main>
     </div>
