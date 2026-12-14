@@ -1,0 +1,13 @@
+{
+  "python": "3.12.3",
+  "pandas": "3.0.6",
+  "numpy": "2.5.4",
+  "scikit-learn": "1.9.1",
+  "random_state": 42,
+  "n_rows": 4424,
+  "n_features_used": 24,
+  "n_train": 3539,
+  "n_test": 885,
+  "test_dropout_count": 284,
+  "best_model_by_recall": "Logistic Regression"
+}
