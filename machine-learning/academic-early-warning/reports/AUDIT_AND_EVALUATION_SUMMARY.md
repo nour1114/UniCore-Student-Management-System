@@ -132,18 +132,77 @@ Refitting all six pipelines on the same split **without** `Debtor` and `Tuition 
 
 ---
 
-## 8. Recommendation and Limitations
+## 8. Subgroup Fairness Audit (Logistic Regression & RBF SVM)
 
-- **Preliminary recommendation:** **Logistic Regression** is the highest-recall candidate in the full-feature run (0.718 recall, catching 204 of 284 dropouts with 80 missed and 134 false alarms; 38.2% of test students flagged). **RBF SVM** is a close alternative when outreach capacity is tighter (0.701 recall, highest F1 at 0.675, 107 false alarms). Because paired bootstrap intervals overlap on recall and F1, operational selection should reflect advisor capacity and relative error costs.
-- **Limitations:**
-  - Single Portuguese institution and single random split; no external or later-cohort temporal validation.
-  - Baseline fixed hyperparameters and default decision thresholds (thresholds must be calibrated with advisors).
-  - Personal attributes (`Gender`, `Age at enrollment`, `Nacionality`, `Marital status`, `Educational special needs`) are included without a fairness or subgroup disparity audit.
-  - Educational research prototype only — must support human-reviewed outreach, never automated student labeling or punitive decisions.
+Source: `reports/fairness_subgroup_metrics.csv`, `reports/fairness_disparity_summary.csv`, and `reports/fig_05_fairness_subgroup_error_rates.png` (evaluated on the shared 885-student test set at default thresholds: Logistic Regression `p >= 0.50`, RBF SVM `decision_function >= 0.00`).
+
+### 8.1 Subgroup Error-Rate Breakdown
+
+| Attribute | Subgroup | N | Positives | Base Rate | LR Recall | LR Precision | LR FPR | LR FNR | SVM Recall | SVM Precision | SVM FPR | SVM FNR |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Gender | Female (0) | 564 | 138 | 0.245 | 0.652 | 0.570 | 0.160 | 0.348 | 0.630 | 0.630 | 0.120 | 0.370 |
+| Gender | Male (1) | 321 | 146 | 0.455 | 0.781 | 0.633 | 0.377 | 0.219 | 0.767 | 0.667 | 0.320 | 0.233 |
+| Age at enrollment | `<=19` | 412 | 84 | 0.204 | 0.560 | 0.511 | 0.137 | 0.440 | 0.405 | 0.642 | 0.058 | 0.595 |
+| Age at enrollment | `20-24` | 240 | 69 | 0.288 | 0.652 | 0.570 | 0.199 | 0.348 | 0.638 | 0.620 | 0.158 | 0.362 |
+| Age at enrollment | `25-34` | 132 | 71 | 0.538 | 0.901 | 0.646 | 0.574 | 0.099 | 0.915 | 0.637 | 0.607 | 0.085 |
+| Age at enrollment | `35+` | 101 | 60 | 0.594 | 0.800 | 0.706 | 0.488 | 0.200 | 0.933 | 0.700 | 0.585 | 0.067 |
+| Marital status | Single (1) | 775 | 226 | 0.292 | 0.695 | 0.584 | 0.204 | 0.305 | 0.655 | 0.649 | 0.146 | 0.345 |
+| Marital status | Married (2) | 83 | 43 | 0.518 | 0.814 | 0.686 | 0.400 | 0.186 | 0.907 | 0.661 | 0.500 | 0.093 |
+| Marital status | Divorced/Other (4–6)* | 27 | 15 | 0.556 | 0.800 | 0.667 | 0.500 | 0.200 | 0.800 | 0.632 | 0.583 | 0.200 |
+| Nacionality | Portuguese (1) | 859 | 276 | 0.321 | 0.717 | 0.606 | 0.221 | 0.283 | 0.696 | 0.646 | 0.180 | 0.304 |
+| Nacionality | Non-Portuguese (other)* | 26 | 8 | 0.308 | 0.750 | 0.545 | 0.278 | 0.250 | 0.875 | 0.778 | 0.111 | 0.125 |
+| Educational special needs | No (0) | 875 | 282 | 0.322 | 0.716 | 0.603 | 0.224 | 0.284 | 0.702 | 0.649 | 0.180 | 0.298 |
+| Educational special needs | Yes (1)* | 10 | 2 | 0.200 | 1.000 | 0.667 | 0.125 | 0.000 | 0.500 | 1.000 | 0.000 | 0.500 |
+
+*\*Small-sample warning (`N < 30` or `Positives < 15`): point estimates have wide sampling uncertainty and should not be over-interpreted.*
+
+### 8.2 Key Fairness Findings
+- **Age at enrollment drives the largest disparity in both models, and RBF SVM amplifies it:** Base dropout rates rise from 20.4% (`<=19`) to 59.4% (`35+`). Both models heavily flag older students (high FPR) while missing younger dropouts (high FNR). Logistic Regression shows a 34.2 percentage-point Recall/FNR gap (`<=19` FNR 0.440 vs. `25-34` FNR 0.099) and a 43.7 pp FPR gap (`0.137` vs. `0.574`). RBF SVM's gap is wider: 52.9 pp Recall/FNR gap (missing 59.5% of dropouts aged `<=19`, 50 of 84) and 54.9 pp FPR gap (`0.058` vs. `0.607`).
+- **Gender shows consistent ~13–14 pp FNR and ~20–22 pp FPR gaps:** Female students who drop out are missed more often (LR FNR 0.348 vs. Male 0.219; SVM FNR 0.370 vs. Male 0.233), while male non-dropouts experience higher false-alarm rates (LR FPR 0.377 vs. Female 0.160; SVM FPR 0.320 vs. Female 0.120).
+- **Marital status tracks the age gradient:** Single students have lower recall / higher FNR than Married students in both models (LR Recall 0.695 vs. 0.814; SVM Recall 0.655 vs. 0.907).
+- **Small-sample subgroups require pilot monitoring:** Non-Portuguese (`n = 26`, 8 dropouts; identical to `International = 1` in the test set) and Educational special needs (`n = 10`, 2 dropouts) are underpowered for formal disparity claims and must be tracked qualitatively during any advisor pilot.
 
 ---
 
-## 9. Inventory of Changed Files and Generated Artifacts
+## 9. Outreach Threshold Calibration & Advisor Capacity Operating Points
+
+Source: `reports/threshold_sweep_metrics.csv`, `reports/advisor_capacity_operating_points.csv`, and `reports/fig_06_precision_recall_and_threshold_curves.png` (Precision–Recall Average Precision: Logistic Regression **AP = 0.748**, RBF SVM **AP = 0.747**; test base rate = 0.321).
+
+At default thresholds, Logistic Regression (`p >= 0.50`) flags **38.2%** of the cohort (338/885) and RBF SVM (`decision_function >= 0.00`) flags **34.6%** (306/885). Comparing both models head-to-head at fixed advisor outreach capacity budgets:
+
+| Advisor Capacity (Flagged Share) | Flagged Students | LR Threshold (`p`) | LR Caught (TP) | LR False Alarms (FP) | LR Recall | LR Precision | SVM Threshold (score) | SVM Caught (TP) | SVM False Alarms (FP) | SVM Recall | SVM Precision |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Top 10% | 88 | 0.919 | **82** | **6** | **0.289** | **0.932** | 1.137 | 80 | 8 | 0.282 | 0.909 |
+| Top 15% | 133 | 0.841 | **115** | **18** | **0.405** | **0.865** | 0.776 | 110 | 23 | 0.387 | 0.827 |
+| Top 20% | 177 | 0.715 | **144** | **33** | **0.507** | **0.814** | 0.613 | 140 | 37 | 0.493 | 0.791 |
+| Top 25% | 221 | 0.649 | 163 | 58 | 0.574 | 0.738 | 0.396 | 163 | 58 | 0.574 | 0.738 |
+| Top 30% | 266 | 0.589 | 177 | 89 | 0.623 | 0.665 | 0.181 | **182** | **84** | **0.641** | **0.684** |
+| Top 35% | 310 | 0.536 | 192 | 118 | 0.676 | 0.619 | -0.019 | **201** | **109** | **0.708** | **0.648** |
+| Top 40% | 354 | 0.486 | 209 | 145 | 0.736 | 0.590 | -0.179 | **214** | **140** | **0.754** | **0.605** |
+| Top 50% | 442 | 0.386 | 234 | 208 | 0.824 | 0.529 | -0.438 | 234 | 208 | 0.824 | 0.529 |
+
+**Calibration takeaways:**
+- **Tight outreach capacity (10%–20% of students):** Logistic Regression outperforms RBF SVM in precision and dropouts caught per flagged student. At a 20% outreach cap (`p >= 0.715`, 177 students), Logistic Regression catches **50.7%** of all dropouts (144/284) with **81.4% precision** and only 33 false alarms.
+- **Crossover at 25% capacity:** Both models perform identically at 25% flagged (163 caught, 58 false alarms, 57.4% recall, 73.8% precision, F1 = 0.646).
+- **Broader outreach capacity (30%–40% of students):** RBF SVM catches 5–9 more dropouts with 5–9 fewer false alarms than Logistic Regression at the same flagged share (peaking at F1 = 0.677 at 35% capacity), though its sharper age-group disparity (`<=19` FNR 59.5% at default) should be weighed before deployment.
+
+---
+
+## 10. Recommendation and Limitations
+
+### Final Recommendation
+
+Based on the evaluation results, **Logistic Regression is the recommended model** because it achieved the highest Dropout Recall of 0.718, identifying 204 out of 284 students who eventually dropped out. This makes it suitable for the project's early-warning objective, where missing a student who may drop out (False Negative) is considered more costly than incorrectly flagging a student (False Positive). However, its Precision of 0.604 means that some flagged students will not belong to the actual Dropout class. SVM achieved the highest F1-score of 0.675, while Random Forest achieved the highest Accuracy of 0.786, making both reasonable alternatives depending on the evaluation priority. Logistic Regression was selected because Recall is the main priority of this project, and it also offers a relatively interpretable classification approach. The model should be used as a decision-support tool to help academic advisors identify students who may need additional support, rather than making decisions automatically. Finally, the results should be interpreted with caution because the dataset represents students from a single higher-education institution.
+
+### Limitations and Pre-Pilot Guardrails
+- **Single-institution, single-split evaluation:** No external or later-cohort temporal validation; evaluate on newer cohorts before institutional deployment.
+- **Threshold calibration required with advisors:** Default thresholds flag 35%–38% of students; pilot thresholds should be chosen from `reports/advisor_capacity_operating_points.csv` to match actual advisor capacity (for example, `p >= 0.715` for a 20% outreach cap).
+- **Subgroup disparities identified:** The fairness audit (`reports/fairness_subgroup_metrics.csv`) found substantial age and gender error-rate gaps (especially high FNR for students aged `<=19` and high FPR for older students) and small test samples for Non-Portuguese (`n = 26`) and Educational special needs (`n = 10`). Any pilot should monitor subgroup error rates and evaluate removing or auditing sensitive personal attributes.
+- **Human-in-the-loop only:** Educational research prototype — must support supportive, human-reviewed outreach, never automated student labeling or punitive decisions.
+
+---
+
+## 11. Inventory of Changed Files and Generated Artifacts
 
 ### Preserved Original Backups
 - `machine-learning/academic-early-warning/backups/original/data.csv`
@@ -152,13 +211,17 @@ Refitting all six pipelines on the same split **without** `Debtor` and `Tuition 
 
 ### Repaired Dataset and Executed Notebook
 - `machine-learning/academic-early-warning/data.csv` (4 missing line breaks restored; 4,424 × 37 validated)
-- `machine-learning/academic-early-warning/03_MiniProject_Nour.ipynb` (resilient CSV loader, full artifact export, executed end-to-end)
+- `machine-learning/academic-early-warning/03_MiniProject_Nour.ipynb` (resilient CSV loader, full artifact export, fairness audit, threshold calibration, executed end-to-end)
 
 ### Generated Reproducible Reports (`machine-learning/academic-early-warning/reports/`)
 - `model_results.csv`
 - `model_results_bootstrap_ci.csv`
 - `best_model_paired_differences.csv`
 - `sensitivity_without_financial_status.csv`
+- `fairness_subgroup_metrics.csv`
+- `fairness_disparity_summary.csv`
+- `threshold_sweep_metrics.csv`
+- `advisor_capacity_operating_points.csv`
 - `model_hyperparameters.json`
 - `classification_reports.txt`
 - `classification_reports.json`
@@ -167,6 +230,8 @@ Refitting all six pipelines on the same split **without** `Debtor` and `Tuition 
 - `fig_02_model_metric_comparison.png`
 - `fig_03_confusion_matrices.png`
 - `fig_04_roc_curves.png`
+- `fig_05_fairness_subgroup_error_rates.png`
+- `fig_06_precision_recall_and_threshold_curves.png`
 - `AUDIT_AND_EVALUATION_SUMMARY.md` (this report)
 - `README.md`
 

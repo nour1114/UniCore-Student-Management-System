@@ -22,6 +22,10 @@ reports/
   model_results_bootstrap_ci.csv            95% bootstrap intervals (1,000 resamples)
   best_model_paired_differences.csv         paired bootstrap differences vs. Logistic Regression
   sensitivity_without_financial_status.csv  robustness check without financial-status fields
+  fairness_subgroup_metrics.csv             subgroup Recall, Precision, FPR, FNR (LR & RBF SVM)
+  fairness_disparity_summary.csv            Max-Min subgroup disparity summary by attribute
+  threshold_sweep_metrics.csv               decision-threshold sweep for LR & RBF SVM
+  advisor_capacity_operating_points.csv     head-to-head LR vs SVM at 10%-50% outreach capacity
   model_hyperparameters.json                exact classifier hyperparameters & pipeline spec
   classification_reports.txt / .json        per-class classification reports for all six models
   run_info.json                             Python/library versions, split sizes, seed
@@ -29,6 +33,8 @@ reports/
   fig_02_model_metric_comparison.png        grouped test-set metric comparison
   fig_03_confusion_matrices.png             all six confusion matrices on the shared test set
   fig_04_roc_curves.png                     ROC curves and AUC scores
+  fig_05_fairness_subgroup_error_rates.png  subgroup fairness error-rate comparison
+  fig_06_precision_recall_and_threshold_curves.png  PR curves, threshold sweeps & advisor capacity
 ```
 
 ## Important methodology
@@ -58,7 +64,11 @@ Produced directly by executing `03_MiniProject_Nour.ipynb` and saved in `reports
 | K-Nearest Neighbors | 0.745 | **0.693** | 0.366 | 0.479 | 0.725 | 555 | 46 | 180 | 104 |
 | Dummy (most frequent) | 0.679 | 0.000 | 0.000 | 0.000 | 0.500 | 601 | 0 | 284 | 0 |
 
-**Recommended candidate:** Logistic Regression achieves the highest Dropout Recall (0.718: 204 of 284 dropouts caught, 80 missed, 134 false alarms). RBF SVM is a close alternative with fewer false alarms (107) and the highest F1 (0.675). Paired bootstrap comparisons (`reports/best_model_paired_differences.csv`) show small recall/F1 gaps among the top three models relative to test-set uncertainty (LR vs. RF recall difference +0.046, 95% CI `[+0.000, +0.094]`; F1 difference -0.013, 95% CI `[-0.049, +0.026]`). See `reports/AUDIT_AND_EVALUATION_SUMMARY.md` for full audit details and discrepancy resolution.
+### Final Recommendation
+
+Based on the evaluation results, **Logistic Regression is the recommended model** because it achieved the highest Dropout Recall of 0.718, identifying 204 out of 284 students who eventually dropped out. This makes it suitable for the project's early-warning objective, where missing a student who may drop out (False Negative) is considered more costly than incorrectly flagging a student (False Positive). However, its Precision of 0.604 means that some flagged students will not belong to the actual Dropout class. SVM achieved the highest F1-score of 0.675, while Random Forest achieved the highest Accuracy of 0.786, making both reasonable alternatives depending on the evaluation priority. Logistic Regression was selected because Recall is the main priority of this project, and it also offers a relatively interpretable classification approach. The model should be used as a decision-support tool to help academic advisors identify students who may need additional support, rather than making decisions automatically. Finally, the results should be interpreted with caution because the dataset represents students from a single higher-education institution.
+
+See `reports/AUDIT_AND_EVALUATION_SUMMARY.md` for bootstrap confidence intervals (`reports/best_model_paired_differences.csv`), subgroup fairness audit findings (`reports/fairness_subgroup_metrics.csv`), and outreach threshold calibration (`reports/advisor_capacity_operating_points.csv`).
 
 ## Run
 ```bash
@@ -75,8 +85,8 @@ jupyter nbconvert --to notebook --execute 03_MiniProject_Nour.ipynb --inplace
 ## Limitations
 - Educational prototype based on one Portuguese higher-education institution, evaluated with a single random split and no external or later-cohort validation. It is not validated for student-level decisions and should only support human-reviewed outreach.
 - Removing `Debtor` and `Tuition fees up to date` lowers ROC-AUC (Logistic Regression 0.836 to 0.785; SVM 0.836 to 0.781; Random Forest 0.835 to 0.773) and precision (~0.52 to 0.54), while recall remains around 0.71 to 0.72 for SVM and Logistic Regression. Confirm field availability before any enrollment-time deployment.
-- Models use fixed baseline hyperparameters and default decision thresholds; thresholds should be calibrated with advisors according to outreach capacity.
-- Several features describe personal characteristics (gender, age, nationality, marital status, special needs); fairness across student groups has not been audited.
+- Models use fixed baseline hyperparameters; default thresholds flag 35%–38% of students. See `reports/advisor_capacity_operating_points.csv` and `reports/fig_06_precision_recall_and_threshold_curves.png` for calibrated operating points matched to advisor outreach capacity.
+- Several features describe personal characteristics (gender, age, nationality, marital status, special needs). The subgroup fairness audit (`reports/fairness_subgroup_metrics.csv`, `reports/fig_05_fairness_subgroup_error_rates.png`) found substantial age and gender error-rate disparities and small test samples for Non-Portuguese (`n = 26`) and Educational special needs (`n = 10`) that must be monitored before any pilot.
 - The system should support human-reviewed outreach, never automatic labels or high-stakes decisions about students.
 
 ## Attribution
