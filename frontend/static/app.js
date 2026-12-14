@@ -21,14 +21,27 @@ async function api(path, options = {}) {
     headers["X-CSRFToken"] = csrfToken;
   }
   const response = await fetch(path, {
+    credentials: "same-origin",
     ...options,
     headers,
   });
-  const payload = await response.json();
+  const contentType = response.headers.get("content-type") || "";
+  let payload = null;
+  if (contentType.includes("application/json")) {
+    payload = await response.json();
+  }
   if (!response.ok) {
-    const error = new Error(payload.detail || "The request could not be completed.");
+    const detail =
+      payload?.detail ||
+      (response.status === 403
+        ? "Request was blocked by security checks. Refresh the page and try again."
+        : `The request could not be completed (${response.status}).`);
+    const error = new Error(detail);
     error.payload = payload;
     throw error;
+  }
+  if (payload === null) {
+    throw new Error("The server returned an unexpected response.");
   }
   return payload;
 }

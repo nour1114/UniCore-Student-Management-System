@@ -167,6 +167,7 @@ class EnrollmentApiTests(TestCase):
             credentials,
             format="json",
             HTTP_X_CSRFTOKEN=token,
+            HTTP_ORIGIN="https://preview.kirk.replit.dev",
         )
         self.assertEqual(signed_in.status_code, 200)
         self.assertTrue(signed_in.json()["authenticated"])
