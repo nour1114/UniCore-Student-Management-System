@@ -1,0 +1,27 @@
+Model,Attribute,Subgroup,N,Positives,Negatives,Base_Dropout_Rate,Flagged_Count,Flagged_Rate,Recall,Precision,FPR,FNR,F1,TN,FP,FN,TP,Small_Sample_Warning
+Logistic Regression,Gender,Female (0),564,138,426,0.244681,158,0.280142,0.652174,0.56962,0.159624,0.347826,0.608108,358,68,48,90,False
+Logistic Regression,Gender,Male (1),321,146,175,0.454829,180,0.560748,0.780822,0.633333,0.377143,0.219178,0.699387,109,66,32,114,False
+Logistic Regression,Age at enrollment,<=19,412,84,328,0.203883,92,0.223301,0.559524,0.51087,0.137195,0.440476,0.534091,283,45,37,47,False
+Logistic Regression,Age at enrollment,20-24,240,69,171,0.2875,79,0.329167,0.652174,0.56962,0.19883,0.347826,0.608108,137,34,24,45,False
+Logistic Regression,Age at enrollment,25-34,132,71,61,0.537879,99,0.75,0.901408,0.646465,0.57377,0.098592,0.752941,26,35,7,64,False
+Logistic Regression,Age at enrollment,35+,101,60,41,0.594059,68,0.673267,0.8,0.705882,0.487805,0.2,0.75,21,20,12,48,False
+Logistic Regression,Marital status,Single (1),775,226,549,0.291613,269,0.347097,0.69469,0.583643,0.204007,0.30531,0.634343,437,112,69,157,False
+Logistic Regression,Marital status,Married (2),83,43,40,0.518072,51,0.614458,0.813953,0.686275,0.4,0.186047,0.744681,24,16,8,35,False
+Logistic Regression,Marital status,Divorced/Other (4-6),27,15,12,0.555556,18,0.666667,0.8,0.666667,0.5,0.2,0.727273,6,6,3,12,True
+Logistic Regression,Nacionality,Portuguese (1),859,276,583,0.321304,327,0.380675,0.717391,0.605505,0.221269,0.282609,0.656716,454,129,78,198,False
+Logistic Regression,Nacionality,Non-Portuguese (other),26,8,18,0.307692,11,0.423077,0.75,0.545455,0.277778,0.25,0.631579,13,5,2,6,True
+Logistic Regression,Educational special needs,No (0),875,282,593,0.322286,335,0.382857,0.716312,0.602985,0.224283,0.283688,0.654781,460,133,80,202,False
+Logistic Regression,Educational special needs,Yes (1),10,2,8,0.2,3,0.3,1.0,0.666667,0.125,0.0,0.8,7,1,0,2,True
+Support Vector Machine,Gender,Female (0),564,138,426,0.244681,138,0.244681,0.630435,0.630435,0.119718,0.369565,0.630435,375,51,51,87,False
+Support Vector Machine,Gender,Male (1),321,146,175,0.454829,168,0.523364,0.767123,0.666667,0.32,0.232877,0.713376,119,56,34,112,False
+Support Vector Machine,Age at enrollment,<=19,412,84,328,0.203883,53,0.128641,0.404762,0.641509,0.057927,0.595238,0.49635,309,19,50,34,False
+Support Vector Machine,Age at enrollment,20-24,240,69,171,0.2875,71,0.295833,0.637681,0.619718,0.157895,0.362319,0.628571,144,27,25,44,False
+Support Vector Machine,Age at enrollment,25-34,132,71,61,0.537879,102,0.772727,0.915493,0.637255,0.606557,0.084507,0.751445,24,37,6,65,False
+Support Vector Machine,Age at enrollment,35+,101,60,41,0.594059,80,0.792079,0.933333,0.7,0.585366,0.066667,0.8,17,24,4,56,False
+Support Vector Machine,Marital status,Single (1),775,226,549,0.291613,228,0.294194,0.654867,0.649123,0.145719,0.345133,0.651982,469,80,78,148,False
+Support Vector Machine,Marital status,Married (2),83,43,40,0.518072,59,0.710843,0.906977,0.661017,0.5,0.093023,0.764706,20,20,4,39,False
+Support Vector Machine,Marital status,Divorced/Other (4-6),27,15,12,0.555556,19,0.703704,0.8,0.631579,0.583333,0.2,0.705882,5,7,3,12,True
+Support Vector Machine,Nacionality,Portuguese (1),859,276,583,0.321304,297,0.345751,0.695652,0.646465,0.180103,0.304348,0.670157,478,105,84,192,False
+Support Vector Machine,Nacionality,Non-Portuguese (other),26,8,18,0.307692,9,0.346154,0.875,0.777778,0.111111,0.125,0.823529,16,2,1,7,True
+Support Vector Machine,Educational special needs,No (0),875,282,593,0.322286,305,0.348571,0.702128,0.64918,0.180438,0.297872,0.674617,486,107,84,198,False
+Support Vector Machine,Educational special needs,Yes (1),10,2,8,0.2,1,0.1,0.5,1.0,0.0,0.5,0.666667,8,0,1,1,True
