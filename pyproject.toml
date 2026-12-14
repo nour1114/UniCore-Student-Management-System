@@ -1,0 +1,16 @@
+[project]
+name = "unicore-enrollment-demo"
+version = "0.1.0"
+description = "UniCore UC-07 course-enrollment demonstration"
+requires-python = ">=3.12"
+dependencies = [
+    "dj-database-url>=3.1.2",
+    "django>=6.1.4",
+    "djangorestframework>=3.18.3",
+    "gunicorn>=27.0.1",
+    "psycopg[binary]>=3.3.10",
+    "whitenoise>=6.9",
+]
+
+[tool.uv]
+package = false

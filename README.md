@@ -46,8 +46,10 @@ tests/      Planned automated tests
 - Malak Mohamed Sorour
 - Shahd Fathy Mahmoud
 
-## Development status
-The repository currently contains academic documentation, requirements, architecture planning, UI previews, and HTML prototypes. Backend APIs, frontend integration, database implementation, and automated tests are not yet complete.
+## Course-enrollment demo
+The repository includes a working UC-07 course-enrollment demonstration. It uses a Django REST API, a responsive browser interface, and synthetic sample data. See [Task 4 implementation notes](docs/TASK_4_IMPLEMENTATION.md) for setup, test, publishing, cost, and monitoring details.
+
+The other interfaces and machine-learning work remain prototypes or research modules; they are not integrated into this demo.
 
 ## Safety and privacy
 Do not commit real student records, passwords, API keys, payment credentials, or other confidential information.

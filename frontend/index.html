@@ -1,0 +1,120 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#12243a">
+    <title>Course Registration | UniCore</title>
+    <link rel="icon" type="image/svg+xml" href="{% static 'favicon.svg' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'app.css' %}">
+    <script src="{% static 'app.js' %}" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="/" aria-label="UniCore home">
+          <span class="brand-mark" aria-hidden="true">U</span>
+          <span>UniCore</span>
+        </a>
+        <p class="sidebar-caption">STUDENT PORTAL</p>
+        <nav class="nav-list">
+          <a class="nav-link" href="#overview"><span class="nav-icon" aria-hidden="true">⌂</span>Overview</a>
+          <a class="nav-link active" href="#catalog" aria-current="page"><span class="nav-icon" aria-hidden="true">▤</span>Course registration</a>
+          <a class="nav-link" href="#schedule"><span class="nav-icon" aria-hidden="true">▦</span>My schedule</a>
+        </nav>
+        <div class="sidebar-footer">
+          <span class="status-dot"></span>
+          Demo environment
+          <p>Synthetic student and course data</p>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">STUDENT SERVICES <span>/</span> REGISTRATION</p>
+            <h1>Course registration</h1>
+          </div>
+          <div class="profile-chip">
+            <span class="avatar" aria-hidden="true">AM</span>
+            <span><strong id="student-name">Loading student…</strong><small id="student-number">Demo account</small></span>
+          </div>
+        </header>
+
+        <div class="content-wrap">
+          <section class="welcome-card" id="overview" aria-labelledby="welcome-title">
+            <div>
+              <p class="welcome-kicker">SPRING 2027 REGISTRATION</p>
+              <h2 id="welcome-title">Build your next semester.</h2>
+              <p>Choose an eligible course to add it to your schedule. Seats update as soon as enrollment is confirmed.</p>
+            </div>
+            <div class="welcome-art" aria-hidden="true">
+              <span class="art-ring ring-one"></span>
+              <span class="art-ring ring-two"></span>
+              <span class="art-square"></span>
+              <span class="art-label">UC-07</span>
+            </div>
+          </section>
+
+          <section class="summary-grid" aria-label="Registration summary">
+            <article class="summary-card">
+              <span class="summary-icon teal" aria-hidden="true">▤</span>
+              <div><p>Available courses</p><strong id="available-count">—</strong></div>
+            </article>
+            <article class="summary-card">
+              <span class="summary-icon blue" aria-hidden="true">▦</span>
+              <div><p>Courses on schedule</p><strong id="schedule-count">—</strong></div>
+            </article>
+            <article class="summary-card">
+              <span class="summary-icon amber" aria-hidden="true">◷</span>
+              <div><p>Credits registered</p><strong id="credit-count">—</strong></div>
+            </article>
+          </section>
+
+          <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+
+          <div class="workspace-grid">
+            <section class="panel catalog-panel" id="catalog" aria-labelledby="catalog-title">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">COURSE CATALOG</p>
+                  <h2 id="catalog-title">Find a course</h2>
+                </div>
+                <label class="search-box">
+                  <span aria-hidden="true">⌕</span>
+                  <span class="visually-hidden">Search courses</span>
+                  <input id="course-search" type="search" placeholder="Search courses" autocomplete="off">
+                </label>
+              </div>
+              <div id="course-list" class="course-list" aria-live="polite">
+                <p class="loading-state">Loading course catalog…</p>
+              </div>
+            </section>
+
+            <aside class="panel schedule-panel" id="schedule" aria-labelledby="schedule-title">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">YOUR ENROLLMENTS</p>
+                  <h2 id="schedule-title">My schedule</h2>
+                </div>
+                <span class="term-pill">Spring 2027</span>
+              </div>
+              <div id="schedule-list" class="schedule-list">
+                <p class="loading-state">Loading schedule…</p>
+              </div>
+              <div class="schedule-note">
+                <span aria-hidden="true">i</span>
+                <p>Enrollment is confirmed only after the server validates eligibility and reserves a seat.</p>
+              </div>
+            </aside>
+          </div>
+          <footer class="page-footer">UniCore student portal <span>•</span> Demonstration build using synthetic data</footer>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
