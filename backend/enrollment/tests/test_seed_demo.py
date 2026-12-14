@@ -19,3 +19,5 @@ class DemoSeedCommandTests(TestCase):
         course.refresh_from_db()
         self.assertEqual(course.seats_remaining, 2)
         self.assertEqual(Enrollment.objects.filter(student=student, course=course).count(), 1)
+        self.assertIsNotNone(student.user)
+        self.assertEqual(student.user.username, "alex")

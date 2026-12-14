@@ -7,12 +7,15 @@ const authScreen = document.querySelector("#auth-screen");
 const signInForm = document.querySelector("#sign-in-form");
 const authFeedback = document.querySelector("#auth-feedback");
 const signInButton = document.querySelector("#sign-in-button");
+const demoSignInButton = document.querySelector("#demo-sign-in-button");
 const appShell = document.querySelector(".app-shell");
 
+const SIGNED_OUT_KEY = "unicore_signed_out";
 let student = null;
 let courses = [];
 let schedule = [];
 let csrfToken = "";
+let demoMode = false;
 
 async function api(path, options = {}) {
   const method = (options.method || "GET").toUpperCase();
@@ -64,6 +67,7 @@ function setText(selector, value) {
 function showSignIn(message = "") {
   appShell.hidden = true;
   authScreen.hidden = false;
+  demoSignInButton.hidden = !demoMode;
   authFeedback.textContent = message;
   authFeedback.hidden = !message;
 }
@@ -172,11 +176,28 @@ function renderCourses() {
   }
 }
 
+async function startDemoSession() {
+  await updateCsrfToken();
+  const session = await api("/api/auth/demo-login/", {
+    method: "POST",
+    body: "{}",
+  });
+  await updateCsrfToken();
+  sessionStorage.removeItem(SIGNED_OUT_KEY);
+  showPortal(session.student);
+  await refreshData();
+}
+
 async function loadData() {
   try {
     await updateCsrfToken();
     const session = await api("/api/auth/session/");
+    demoMode = Boolean(session.demo_mode);
     if (!session.authenticated) {
+      if (demoMode && !sessionStorage.getItem(SIGNED_OUT_KEY)) {
+        await startDemoSession();
+        return;
+      }
       showSignIn();
       return;
     }
@@ -237,6 +258,7 @@ signInForm.addEventListener("submit", async (event) => {
       }),
     });
     await updateCsrfToken();
+    sessionStorage.removeItem(SIGNED_OUT_KEY);
     signInForm.reset();
     showPortal(session.student);
     await refreshData();
@@ -247,9 +269,22 @@ signInForm.addEventListener("submit", async (event) => {
     signInButton.disabled = false;
   }
 });
+demoSignInButton.addEventListener("click", async () => {
+  demoSignInButton.disabled = true;
+  authFeedback.hidden = true;
+  try {
+    await startDemoSession();
+  } catch (error) {
+    authFeedback.textContent = error.message;
+    authFeedback.hidden = false;
+  } finally {
+    demoSignInButton.disabled = false;
+  }
+});
 document.querySelector("#sign-out-button").addEventListener("click", async () => {
   try {
     await api("/api/auth/logout/", { method: "POST", body: "{}" });
+    sessionStorage.setItem(SIGNED_OUT_KEY, "1");
     student = null;
     courses = [];
     schedule = [];

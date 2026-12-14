@@ -68,6 +68,18 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   padding: 12px;
 }
 .auth-submit:disabled { cursor: wait; opacity: .65; }
+.auth-demo-button {
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  color: var(--teal-dark);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 11px;
+}
+.auth-demo-button:hover:not(:disabled) { background: #edf5f4; }
+.auth-demo-button[hidden] { display: none; }
 .auth-feedback { color: var(--red); font-size: 12px; margin: 3px 0; }
 .auth-feedback[hidden] { display: none; }
 .sign-out-button {

@@ -1,5 +1,5 @@
 from django.contrib.auth import get_user_model
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from rest_framework.test import APIClient
 
 from enrollment.models import Course, Enrollment, Student
@@ -203,6 +203,31 @@ class EnrollmentApiTests(TestCase):
             HTTP_X_CSRFTOKEN=token,
         )
         self.assertEqual(accepted.status_code, 201)
+
+    def test_demo_sign_in_works_only_in_debug_mode(self):
+        demo_user = User.objects.create_user(username="alex", password="demo-password")
+        Student.objects.create(
+            user=demo_user,
+            student_number="DEMO-1001",
+            display_name="Alex Morgan",
+            completed_courses=["CS101"],
+        )
+        client = APIClient(enforce_csrf_checks=True)
+        token = client.get("/api/auth/csrf/").json()["csrfToken"]
+
+        with override_settings(DEBUG=True):
+            allowed = client.post(
+                "/api/auth/demo-login/", {}, format="json", HTTP_X_CSRFTOKEN=token
+            )
+            self.assertEqual(allowed.status_code, 200)
+            self.assertEqual(allowed.json()["student"]["student_number"], "DEMO-1001")
+
+        with override_settings(DEBUG=False):
+            token = client.get("/api/auth/csrf/").json()["csrfToken"]
+            disabled = client.post(
+                "/api/auth/demo-login/", {}, format="json", HTTP_X_CSRFTOKEN=token
+            )
+            self.assertEqual(disabled.status_code, 404)
 
     def test_health_endpoint_checks_database(self):
         response = self.client.get("/api/health/")

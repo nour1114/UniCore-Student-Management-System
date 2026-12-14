@@ -1,6 +1,7 @@
 import json
 import logging
 
+from django.conf import settings
 from django.contrib.auth import authenticate, login, logout
 from django.db import DatabaseError, connection
 from django.http import JsonResponse
@@ -40,7 +41,7 @@ def csrf_token(request):
 @require_GET
 def auth_session(request):
     if not request.user.is_authenticated:
-        return JsonResponse({"authenticated": False})
+        return JsonResponse({"authenticated": False, "demo_mode": settings.DEBUG})
     student = _student_for_user(request.user)
     if student is None:
         return JsonResponse(
@@ -50,6 +51,34 @@ def auth_session(request):
     return JsonResponse(
         {
             "authenticated": True,
+            "demo_mode": settings.DEBUG,
+            "student": {
+                "display_name": student.display_name,
+                "student_number": student.student_number,
+            },
+        }
+    )
+
+
+@csrf_protect
+@require_POST
+def demo_sign_in(request):
+    if not settings.DEBUG:
+        return JsonResponse({"detail": "Demo sign-in is disabled."}, status=404)
+    student = (
+        Student.objects.select_related("user")
+        .filter(student_number="DEMO-1001", user__isnull=False)
+        .first()
+    )
+    if student is None:
+        return JsonResponse(
+            {"detail": "Demo student account is not ready."}, status=503
+        )
+    login(request, student.user)
+    return JsonResponse(
+        {
+            "authenticated": True,
+            "demo_mode": True,
             "student": {
                 "display_name": student.display_name,
                 "student_number": student.student_number,
