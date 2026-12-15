@@ -1,0 +1,56 @@
+name: UniCore CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  tests:
+    name: Django tests (${{ matrix.database }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - database: SQLite
+            database_url: ""
+          - database: PostgreSQL 16
+            database_url: "postgres://unicore:unicore@localhost:5432/unicore"
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: unicore
+          POSTGRES_USER: unicore
+          POSTGRES_PASSWORD: unicore
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U unicore -d unicore"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip && pip install -r requirements.txt
+
+      - name: Run Django tests
+        env:
+          DEBUG: "true"
+          DATABASE_URL: ${{ matrix.database_url }}
+        run: python backend/manage.py test enrollment --verbosity 2
