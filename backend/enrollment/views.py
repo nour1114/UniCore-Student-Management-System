@@ -188,6 +188,7 @@ def sign_in(request):
         )
     user = authenticate(request, username=username, password=password)
     if user is None:
+        logger.warning("Failed sign-in attempt.")
         return JsonResponse(
             {"detail": "The username or password was not recognized."}, status=401
         )
@@ -334,6 +335,7 @@ def create_enrollment(request):
             student_id=student.pk, course_id=serializer.validated_data["course_id"]
         )
     except EnrollmentError as exc:
+        logger.info("Enrollment rejected code=%s", exc.code)
         payload = {"code": exc.code, "detail": exc.detail}
         payload.update(exc.extra)
         return Response(payload, status=exc.status_code)
@@ -347,11 +349,7 @@ def create_enrollment(request):
             status=status.HTTP_500_INTERNAL_SERVER_ERROR,
         )
 
-    logger.info(
-        "Enrollment confirmed student_id=%s course=%s",
-        enrollment.student_id,
-        course.code,
-    )
+    logger.info("Enrollment confirmed course=%s", course.code)
     return Response(
         {
             "id": enrollment.pk,
