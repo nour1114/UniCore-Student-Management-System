@@ -1,8 +1,13 @@
-# Frontend
+# Browser frontend
 
-The responsive course-registration interface is in `index.html` and `static/`. Django serves the page and its same-origin API calls, so no separate frontend server is required.
+The responsive browser application lives in `index.html` and `static/`.
+Django serves the page and its same-origin REST API, so a separate frontend
+development server is not required.
 
-Students sign in with a school-provisioned account linked to a student record.
-After sign-in, the page searches the course catalog, submits eligible enrollments,
-and refreshes the signed-in student's schedule and seat counts. It uses synthetic
-course data only.
+The current interactive demo includes sign-in, the student course catalog,
+eligibility feedback, course enrollment and the refreshed student schedule.
+The student, instructor and administrator portal views provide supporting
+screens for the wider prototype.
+
+The frontend uses synthetic sample data only. See the root README for setup
+and [the demo walkthrough](../docs/DEMO_SCRIPT.md) for the presentation flow.
