@@ -1,0 +1,71 @@
+name: Backend tests
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "backend/**"
+      - "frontend/**"
+      - "requirements.txt"
+      - ".github/workflows/tests.yml"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sqlite:
+    name: Unit and API integration tests (SQLite)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt coverage
+      - name: Run tests and report coverage
+        working-directory: backend
+        run: |
+          coverage run --source=enrollment manage.py test enrollment
+          coverage report -m
+
+  postgres:
+    name: PostgreSQL integration and concurrency tests
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: unicore
+          POSTGRES_PASSWORD: unicore
+          POSTGRES_DB: unicore
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U unicore -d unicore"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DEBUG: "true"
+      DATABASE_URL: postgresql://unicore:unicore@localhost:5432/unicore
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Run tests against PostgreSQL
+        working-directory: backend
+        run: python manage.py test enrollment
