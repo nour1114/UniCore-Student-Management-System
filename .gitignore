@@ -5,10 +5,15 @@ __pycache__/
 .venv/
 venv/
 env/
+.pythonlibs/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
-.pythonlibs/
+.coverage
+.coverage.*
+htmlcov/
+
+# Django local artifacts
 /backend/db.sqlite3
 /backend/staticfiles/
 
@@ -17,7 +22,10 @@ env/
 .env.*
 !.env.example
 
-# Editors and OS
+# Jupyter
+.ipynb_checkpoints/
+
+# Editors and operating systems
 .vscode/
 .idea/
 .DS_Store
